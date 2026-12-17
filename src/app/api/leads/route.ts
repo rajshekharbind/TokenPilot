@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { reportUuid, publicReport, storage } =
+    const { reportUuid, publicReport, storage, storageNote } =
       await createOrReusePublicReport(
         parsed.data.workloadLines,
         parsed.data.publicId
@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
       emailSent: emailResult.sent,
       emailReason: emailResult.reason,
       storage,
+      storageNote,
     });
   } catch (err) {
     return NextResponse.json(

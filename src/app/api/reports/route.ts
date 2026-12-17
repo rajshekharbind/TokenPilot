@@ -37,9 +37,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { publicReport, storage } = await createOrReusePublicReport(
-      parsed.data.workloadLines
-    );
+    const { publicReport, storage, storageNote } =
+      await createOrReusePublicReport(parsed.data.workloadLines);
     const origin =
       process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
       req.nextUrl.origin;
@@ -49,6 +48,7 @@ export async function POST(req: NextRequest) {
       shareUrl: `${origin}/report/${publicReport.publicId}`,
       report: publicReport.report,
       storage,
+      storageNote,
     });
   } catch (err) {
     return NextResponse.json(

@@ -117,6 +117,7 @@ export function LeadCaptureCard({
         shareUrl?: string;
         emailSent?: boolean;
         emailReason?: string;
+        storageNote?: string;
         error?: string;
       };
       if (!res.ok || !data.publicId || !data.shareUrl) {
@@ -128,11 +129,16 @@ export function LeadCaptureCard({
       }
 
       onReportPersisted(data.publicId, data.shareUrl);
+      const emailNote = data.emailSent
+        ? `Report saved and emailed to ${email}!`
+        : data.emailReason
+          ? `Report saved! Email not sent (${data.emailReason}).`
+          : `Report saved!`;
       setFeedback({
         type: "success",
-        text: data.emailSent
-          ? `Report saved and emailed to ${email}! Your public link is ready to share.`
-          : `Report saved! Your public link is ready below (configure RESEND_API_KEY in production to dispatch emails automatically).`,
+        text: data.storageNote
+          ? `${emailNote} (${data.storageNote})`
+          : `${emailNote} Your public link is ready below.`,
       });
     } catch {
       setFeedback({

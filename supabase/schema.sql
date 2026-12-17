@@ -66,3 +66,6 @@ create table if not exists public.leads (
 );
 
 create index if not exists idx_leads_report_id on public.leads (report_id);
+
+-- Refresh PostgREST schema cache so API routes immediately see new tables
+notify pgrst, 'reload schema';

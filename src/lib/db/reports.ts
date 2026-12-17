@@ -21,12 +21,22 @@ export interface LeadRecordInput {
 }
 
 interface LocalDbFile {
-  reports: Record<string, { id: string; publicId: string; createdAt: string; workloadLines: WorkloadLineInput[]; report: AggregateOptimizationReport }>;
-  leads: Array<LeadRecordInput & { id: string; reportUuid: string; createdAt: string }>;
+  reports: Record<
+    string,
+    {
+      id: string;
+      publicId: string;
+      createdAt: string;
+      workloadLines: WorkloadLineInput[];
+      report: AggregateOptimizationReport;
+    }
+  >;
+  leads: Array<
+    LeadRecordInput & { id: string; reportUuid: string; createdAt: string }
+  >;
 }
 
 function getLocalDbPath(): string {
-  // Use workspace .data locally, /tmp in read-only serverless environments
   if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
     return path.join("/tmp", "tokenpilot-store.json");
   }
@@ -60,6 +70,11 @@ function generatePublicId(): string {
   return crypto.randomBytes(6).toString("base64url").toLowerCase();
 }
 
+function isMissingSupabaseSchemaError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return msg.includes("PGRST205") || msg.includes("Could not find the table");
+}
+
 async function supabaseRest<T>(
   config: { url: string; key: string },
   endpoint: string,
@@ -85,38 +100,53 @@ async function supabaseRest<T>(
 export async function createOrReusePublicReport(
   workloadLines: WorkloadLineInput[],
   existingPublicId?: string
-): Promise<{ reportUuid: string; publicReport: PublicReportRecord; storage: "supabase" | "local" }> {
-  // Always compute report deterministically on the server from validated lines
+): Promise<{
+  reportUuid: string;
+  publicReport: PublicReportRecord;
+  storage: "supabase" | "local";
+  storageNote?: string;
+}> {
   const report = analyzeWorkload(workloadLines);
   const publicId = existingPublicId?.trim() || generatePublicId();
   const createdAt = new Date().toISOString();
   const supa = getSupabaseConfig();
+  let storageNote: string | undefined;
 
   if (supa) {
-    if (existingPublicId) {
-      const existing = await supabaseRest<Array<{ id: string; public_id: string; created_at: string; payload: { workloadLines: WorkloadLineInput[]; report: AggregateOptimizationReport } }>>(
-        supa,
-        `reports?public_id=eq.${encodeURIComponent(existingPublicId)}&select=id,public_id,created_at,payload`,
-        { method: "GET" }
-      );
-      if (existing[0]) {
-        return {
-          reportUuid: existing[0].id,
-          publicReport: {
-            publicId: existing[0].public_id,
-            createdAt: existing[0].created_at,
-            workloadLines: existing[0].payload.workloadLines,
-            report: existing[0].payload.report,
-          },
-          storage: "supabase",
-        };
+    try {
+      if (existingPublicId) {
+        const existing = await supabaseRest<
+          Array<{
+            id: string;
+            public_id: string;
+            created_at: string;
+            payload: {
+              workloadLines: WorkloadLineInput[];
+              report: AggregateOptimizationReport;
+            };
+          }>
+        >(
+          supa,
+          `reports?public_id=eq.${encodeURIComponent(existingPublicId)}&select=id,public_id,created_at,payload`,
+          { method: "GET" }
+        );
+        if (existing[0]) {
+          return {
+            reportUuid: existing[0].id,
+            publicReport: {
+              publicId: existing[0].public_id,
+              createdAt: existing[0].created_at,
+              workloadLines: existing[0].payload.workloadLines,
+              report: existing[0].payload.report,
+            },
+            storage: "supabase",
+          };
+        }
       }
-    }
 
-    const inserted = await supabaseRest<Array<{ id: string; public_id: string; created_at: string }>>(
-      supa,
-      "reports",
-      {
+      const inserted = await supabaseRest<
+        Array<{ id: string; public_id: string; created_at: string }>
+      >(supa, "reports", {
         method: "POST",
         headers: { Prefer: "return=representation" },
         body: JSON.stringify({
@@ -126,39 +156,34 @@ export async function createOrReusePublicReport(
           annual_savings: report.annualSavings,
           payload: { workloadLines, report },
         }),
-      }
-    );
+      });
 
-    const reportUuid = inserted[0].id;
+      const reportUuid = inserted[0].id;
 
-    // Persist relational workloads and optimization_results rows
-    const insertedWorkloads = await supabaseRest<Array<{ id: string }>>(
-      supa,
-      "workloads",
-      {
-        method: "POST",
-        headers: { Prefer: "return=representation" },
-        body: JSON.stringify(
-          workloadLines.map((w) => ({
-            report_id: reportUuid,
-            provider: w.provider,
-            model: w.modelId,
-            requests: Math.round(w.monthlyRequests),
-            input_tokens: Math.round(w.avgInputTokens),
-            output_tokens: Math.round(w.avgOutputTokens),
-            task_type: w.taskType,
-            quality_tier: w.qualityRequirement,
-            cache_share: w.cacheShare,
-            batch_share: w.batchShare,
-          }))
-        ),
-      }
-    );
+      const insertedWorkloads = await supabaseRest<Array<{ id: string }>>(
+        supa,
+        "workloads",
+        {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify(
+            workloadLines.map((w) => ({
+              report_id: reportUuid,
+              provider: w.provider,
+              model: w.modelId,
+              requests: Math.round(w.monthlyRequests),
+              input_tokens: Math.round(w.avgInputTokens),
+              output_tokens: Math.round(w.avgOutputTokens),
+              task_type: w.taskType,
+              quality_tier: w.qualityRequirement,
+              cache_share: w.cacheShare,
+              batch_share: w.batchShare,
+            }))
+          ),
+        }
+      );
 
-    await supabaseRest(
-      supa,
-      "optimization_results",
-      {
+      await supabaseRest(supa, "optimization_results", {
         method: "POST",
         body: JSON.stringify(
           report.lines.map((lineRes, idx) => ({
@@ -172,22 +197,28 @@ export async function createOrReusePublicReport(
             meterline_savings: lineRes.meterlineSavings,
           }))
         ),
-      }
-    );
+      });
 
-    return {
-      reportUuid,
-      publicReport: {
-        publicId,
-        createdAt: inserted[0].created_at,
-        workloadLines,
-        report,
-      },
-      storage: "supabase",
-    };
+      return {
+        reportUuid,
+        publicReport: {
+          publicId,
+          createdAt: inserted[0].created_at,
+          workloadLines,
+          report,
+        },
+        storage: "supabase",
+      };
+    } catch (err) {
+      if (!isMissingSupabaseSchemaError(err)) {
+        throw err;
+      }
+      storageNote =
+        "Supabase tables not created yet (run supabase/schema.sql in Supabase SQL Editor); saved to local fallback store.";
+    }
   }
 
-  // Local fallback store when Supabase env vars are not set
+  // Local fallback store when Supabase is unconfigured or schema.sql hasn't been run yet
   const db = await readLocalDb();
   if (existingPublicId && db.reports[existingPublicId]) {
     const rec = db.reports[existingPublicId];
@@ -200,6 +231,7 @@ export async function createOrReusePublicReport(
         report: rec.report,
       },
       storage: "local",
+      storageNote,
     };
   }
 
@@ -222,6 +254,7 @@ export async function createOrReusePublicReport(
       report,
     },
     storage: "local",
+    storageNote,
   };
 }
 
@@ -237,25 +270,35 @@ export async function getPublicReportByPublicId(
 
   const supa = getSupabaseConfig();
   if (supa) {
-    const rows = await supabaseRest<
-      Array<{
-        public_id: string;
-        created_at: string;
-        payload: { workloadLines: WorkloadLineInput[]; report: AggregateOptimizationReport };
-      }>
-    >(
-      supa,
-      `reports?public_id=eq.${encodeURIComponent(cleanId)}&select=public_id,created_at,payload`,
-      { method: "GET" }
-    );
-    const row = rows[0];
-    if (!row) return null;
-    return {
-      publicId: row.public_id,
-      createdAt: row.created_at,
-      workloadLines: row.payload.workloadLines,
-      report: row.payload.report,
-    };
+    try {
+      const rows = await supabaseRest<
+        Array<{
+          public_id: string;
+          created_at: string;
+          payload: {
+            workloadLines: WorkloadLineInput[];
+            report: AggregateOptimizationReport;
+          };
+        }>
+      >(
+        supa,
+        `reports?public_id=eq.${encodeURIComponent(cleanId)}&select=public_id,created_at,payload`,
+        { method: "GET" }
+      );
+      const row = rows[0];
+      if (row) {
+        return {
+          publicId: row.public_id,
+          createdAt: row.created_at,
+          workloadLines: row.payload.workloadLines,
+          report: row.payload.report,
+        };
+      }
+    } catch (err) {
+      if (!isMissingSupabaseSchemaError(err)) {
+        throw err;
+      }
+    }
   }
 
   const db = await readLocalDb();
@@ -275,19 +318,29 @@ export async function saveLeadRecord(
 ): Promise<{ leadId: string; storage: "supabase" | "local" }> {
   const supa = getSupabaseConfig();
   if (supa) {
-    const inserted = await supabaseRest<Array<{ id: string }>>(supa, "leads", {
-      method: "POST",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify({
-        report_id: reportUuid,
-        email: lead.email,
-        company: lead.company || null,
-        role: lead.role || null,
-        spend_band: lead.spendBand || null,
-        subscribe_price_alerts: lead.subscribePriceAlerts,
-      }),
-    });
-    return { leadId: inserted[0].id, storage: "supabase" };
+    try {
+      const inserted = await supabaseRest<Array<{ id: string }>>(
+        supa,
+        "leads",
+        {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify({
+            report_id: reportUuid,
+            email: lead.email,
+            company: lead.company || null,
+            role: lead.role || null,
+            spend_band: lead.spendBand || null,
+            subscribe_price_alerts: lead.subscribePriceAlerts,
+          }),
+        }
+      );
+      return { leadId: inserted[0].id, storage: "supabase" };
+    } catch (err) {
+      if (!isMissingSupabaseSchemaError(err)) {
+        throw err;
+      }
+    }
   }
 
   const db = await readLocalDb();
