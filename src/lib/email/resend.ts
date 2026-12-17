@@ -14,6 +14,22 @@ function formatUsd(n: number): string {
   }).format(n);
 }
 
+const SANDBOX_FROM_EMAIL = "TokenPilot <onboarding@resend.dev>";
+
+function resolveFromEmail(): string {
+  const configured = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!configured) return SANDBOX_FROM_EMAIL;
+  // Guard against unreplaced example placeholder domains
+  if (
+    configured.includes("aapkadomain.com") ||
+    configured.includes("yourdomain.com") ||
+    configured.includes("example.com")
+  ) {
+    return SANDBOX_FROM_EMAIL;
+  }
+  return configured;
+}
+
 export async function sendReportEmail(params: {
   to: string;
   reportUrl: string;
@@ -24,8 +40,7 @@ export async function sendReportEmail(params: {
     return { sent: false, reason: "RESEND_API_KEY_NOT_CONFIGURED" };
   }
 
-  const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || "TokenPilot <reports@resend.dev>";
+  const fromEmail = resolveFromEmail();
 
   const { report, reportUrl, to } = params;
   const subject =
@@ -66,26 +81,42 @@ export async function sendReportEmail(params: {
     <p style="margin:16px 0 0;color:#6b7280;font-size:12px;">Public link: <a href="${reportUrl}" style="color:#60a5fa;">${reportUrl}</a><br/>Note: Your email and company name are never shown on the public report URL.</p>
   </div>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [to],
-      subject,
-      html,
-    }),
-  });
+  const dispatchEmail = async (sender: string) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        from: sender,
+        to: [to],
+        subject,
+        html,
+      }),
+    });
+
+  let res = await dispatchEmail(fromEmail);
+
+  // If a custom domain isn't verified in Resend yet, automatically fall back to Resend's sandbox sender
+  if (!res.ok && res.status === 403 && fromEmail !== SANDBOX_FROM_EMAIL) {
+    const firstErr = await res.text().catch(() => "");
+    if (firstErr.toLowerCase().includes("not verified")) {
+      res = await dispatchEmail(SANDBOX_FROM_EMAIL);
+    } else {
+      return {
+        sent: false,
+        reason: `RESEND_ERROR_403: ${firstErr.slice(0, 120)}`,
+      };
+    }
+  }
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
     return {
       sent: false,
-      reason: `RESEND_ERROR_${res.status}: ${errText.slice(0, 120)}`,
+      reason: `RESEND_ERROR_${res.status}: ${errText.slice(0, 140)}`,
     };
   }
 
