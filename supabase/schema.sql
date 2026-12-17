@@ -67,5 +67,12 @@ create table if not exists public.leads (
 
 create index if not exists idx_leads_report_id on public.leads (report_id);
 
+-- Lock down tables so only the server-side SUPABASE_SERVICE_ROLE_KEY can read/write (protects leads PII)
+alter table public.pricing_catalog enable row level security;
+alter table public.reports enable row level security;
+alter table public.workloads enable row level security;
+alter table public.optimization_results enable row level security;
+alter table public.leads enable row level security;
+
 -- Refresh PostgREST schema cache so API routes immediately see new tables
 notify pgrst, 'reload schema';
