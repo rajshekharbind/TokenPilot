@@ -27,7 +27,7 @@ cp .env.example .env.local
 | Variable | Required? | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | Optional | Enables `/api/intake` plain-English parsing via Google Gemini. Manual form & CSV import work 100% without it. |
-| `GEMINI_INTAKE_MODEL` | Optional | Gemini model ID for intake (default: `gemini-2.5-flash`). |
+| `GEMINI_INTAKE_MODEL` | Optional | Gemini model ID for intake (default: `gemini-3.5-flash-lite`). |
 | `SUPABASE_URL` | Optional | Supabase project URL for PostgreSQL persistence (`supabase/schema.sql`). Falls back to local `.data/tokenpilot-store.json` if omitted. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional | Server-only Supabase service key (never exposed to browser). |
 | `RESEND_API_KEY` | Optional | Sends transactional email with report link on lead capture. |
