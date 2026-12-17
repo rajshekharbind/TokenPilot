@@ -6,10 +6,30 @@ TokenPilot helps engineering leads and founders analyze their LLM API spend acro
 - **Demo Video:** _Record a 2–3 min Loom/screen walkthrough on the live URL and paste link here_
 
 ## Screenshots
-_Capture 3+ screenshots from the live deployed URL into `docs/screenshots/` and embed them below before submitting:_
-- `docs/screenshots/01-intake-and-workload.png` — Plain-English AI intake + multi-line workload editor
-- `docs/screenshots/02-results-and-charts.png` — Headline savings cards, waterfall breakdown, and top-3 model comparisons
-- `docs/screenshots/03-shareable-report-og.png` — Public `/report/[publicId]` page and dynamic OpenGraph preview
+<img width="1885" height="951" alt="image" src="https://github.com/user-attachments/assets/b011e594-58af-41a1-bfc9-1e4834214ec2" />
+<img width="1838" height="870" alt="image" src="https://github.com/user-attachments/assets/581777b7-86a5-4618-b8ce-aefe0929695d" />
+<img width="1550" height="585" alt="image" src="https://github.com/user-attachments/assets/27cfdb6a-500b-4924-961a-1d89bf97f4a4" />
+<img width="1590" height="891" alt="image" src="https://github.com/user-attachments/assets/b36198b1-1857-4edd-8e09-a7ff4d36c0a2" />
+<img width="1848" height="757" alt="image" src="https://github.com/user-attachments/assets/83be58e2-eb06-4111-83c6-984c8736cb0b" />
+<img width="1893" height="727" alt="image" src="https://github.com/user-attachments/assets/fdf0346e-fad1-414d-9b74-6f076e80e5ec" />
+<img width="1882" height="555" alt="image" src="https://github.com/user-attachments/assets/7df41e75-1d82-4fef-ae68-ec3f100e7cb8" />
+<img width="1888" height="745" alt="image" src="https://github.com/user-attachments/assets/9243ab37-c3ae-46a1-acae-63784a64a186" />
+
+
+
+## 🚀 TokenPilot – Live Demo
+
+<p align="center">
+  <a href="https://token-pilot-navy.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit_Project-00C7B7?style=for-the-badge" alt="Live Demo"/>
+  </a>
+  <a href="https://github.com/rajshekharbind/TokenPilot" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
+  </a>
+</p>
+
+**Live Website:** https://token-pilot-navy.vercel.app/
+**GitHub Repository:** https://github.com/rajshekharbind/TokenPilot
 
 ## Quick Start
 
