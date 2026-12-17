@@ -80,11 +80,18 @@ async function supabaseRest<T>(
   endpoint: string,
   init: RequestInit
 ): Promise<T> {
+  // Supabase's new `sb_secret_...` keys are opaque (non-JWT) and require `apikey` only;
+  // legacy JWT `service_role` keys (`eyJ...`) also take `Authorization: Bearer`.
+  const isJwtKey = config.key.split(".").length === 3;
+  const authHeaders: Record<string, string> = {
+    apikey: config.key,
+    ...(isJwtKey ? { Authorization: `Bearer ${config.key}` } : {}),
+  };
+
   const res = await fetch(`${config.url}/rest/v1/${endpoint}`, {
     ...init,
     headers: {
-      apikey: config.key,
-      Authorization: `Bearer ${config.key}`,
+      ...authHeaders,
       "Content-Type": "application/json",
       ...(init.headers ?? {}),
     },

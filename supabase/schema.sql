@@ -74,5 +74,10 @@ alter table public.workloads enable row level security;
 alter table public.optimization_results enable row level security;
 alter table public.leads enable row level security;
 
+-- Grant explicit table & sequence permissions to service_role (required on new Supabase projects)
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+
 -- Refresh PostgREST schema cache so API routes immediately see new tables
 notify pgrst, 'reload schema';
