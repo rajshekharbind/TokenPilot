@@ -111,19 +111,19 @@ export function WorkloadBuilder({
   return (
     <section
       aria-label="Workload Configuration"
-      className="rounded-2xl border border-slate-700/70 bg-[#0d1422]/95 p-5 sm:p-7 shadow-2xl shadow-black/40"
+      className="card-3d rounded-2xl p-5 sm:p-7"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-card)] pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500/20 border border-cyan-500/40 text-xs font-bold text-cyan-300">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#00D4FF]/20 border border-[#00D4FF]/45 text-xs font-bold text-[var(--accent-primary)]">
               2
             </span>
-            <h2 className="text-lg sm:text-xl font-bold text-white">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)]">
               Review &amp; Fine-Tune Each Workload Line
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)]">
             Add each AI feature separately (e.g., live chat + nightly ticket classifier). Your entries persist across browser reloads.
           </p>
         </div>
@@ -132,9 +132,9 @@ export function WorkloadBuilder({
           type="button"
           onClick={addLine}
           disabled={lines.length >= 10}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600/80 bg-[#060a13] px-3.5 py-2 text-xs font-semibold text-slate-100 hover:border-emerald-400/60 hover:text-white disabled:opacity-40 transition-colors"
+          className="inset-3d inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] disabled:opacity-40 transition-colors"
         >
-          <Plus className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+          <Plus className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
           Add Another Workload
         </button>
       </div>
@@ -143,23 +143,23 @@ export function WorkloadBuilder({
         <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
           <div className="flex items-start gap-2.5">
             <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
               aria-hidden="true"
             />
-            <div className="space-y-1 text-xs sm:text-sm text-amber-100">
-              <p className="font-semibold text-amber-200">
+            <div className="space-y-1 text-xs sm:text-sm text-[var(--text-main)]">
+              <p className="font-semibold text-amber-400">
                 Verify extracted values before running the cost calculation
               </p>
-              <p className="text-amber-200/85">
+              <p className="text-[var(--text-muted)]">
                 Fields marked{" "}
-                <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[11px] font-semibold">
+                <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[11px] font-semibold text-amber-400">
                   Inferred
                 </span>{" "}
                 were estimated from your description. Edit any number if needed, then click{" "}
                 <strong>Confirm &amp; Calculate Savings</strong>.
               </p>
               {flaggedMissing.length > 0 && (
-                <ul className="mt-1.5 list-disc pl-4 text-xs text-amber-200/90 space-y-0.5">
+                <ul className="mt-1.5 list-disc pl-4 text-xs text-[var(--text-muted)] space-y-0.5">
                   {flaggedMissing.map((note, i) => (
                     <li key={i}>{note}</li>
                   ))}
@@ -182,11 +182,11 @@ export function WorkloadBuilder({
           return (
             <div
               key={line.id}
-              className="rounded-xl border border-slate-700/70 bg-[#060a13] p-4 sm:p-5"
+              className="inset-3d rounded-xl p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-card)] pb-3">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 text-xs font-bold text-slate-200 tabular-nums">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#00D4FF]/15 text-xs font-bold text-[var(--accent-primary)] tabular-nums">
                     {index + 1}
                   </span>
                   <input
@@ -197,13 +197,13 @@ export function WorkloadBuilder({
                     onChange={(e) =>
                       updateLine(line.id, { name: e.target.value })
                     }
-                    className="w-full max-w-sm rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-white hover:border-slate-700 focus:border-emerald-400 focus:bg-[#0d1422] focus:outline-none"
+                    className="w-full max-w-sm rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-[var(--text-main)] hover:border-[var(--border-card)] focus:border-[var(--accent-primary)] focus:bg-[var(--bg-secondary)] focus:outline-none"
                   />
                 </div>
 
                 <div className="flex items-center gap-3">
                   {selectedModel && (
-                    <span className="hidden sm:inline-block rounded-lg border border-slate-700/80 bg-[#0d1422] px-2.5 py-1 font-mono text-[11px] text-slate-300 tabular-nums">
+                    <span className="hidden sm:inline-block rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
                       List rate: ${selectedModel.inputPricePerM}/M in · $
                       {selectedModel.outputPricePerM}/M out
                     </span>
@@ -213,7 +213,7 @@ export function WorkloadBuilder({
                       type="button"
                       onClick={() => removeLine(line.id)}
                       aria-label={`Remove ${line.name}`}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-500/15 hover:text-red-300 transition-colors"
+                      className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-rose-500/15 hover:text-rose-400 transition-colors"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -222,11 +222,10 @@ export function WorkloadBuilder({
               </div>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {/* Provider */}
                 <div>
                   <label
                     htmlFor={`provider-${line.id}`}
-                    className="block text-xs font-semibold text-slate-300 mb-1"
+                    className="block text-xs font-semibold text-[var(--text-main)] mb-1"
                   >
                     1. Current Provider
                   </label>
@@ -236,7 +235,7 @@ export function WorkloadBuilder({
                     onChange={(e) =>
                       handleProviderChange(line.id, e.target.value as ProviderId)
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-[#0d1422] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent-primary)] focus:outline-none"
                   >
                     {PROVIDERS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -246,17 +245,16 @@ export function WorkloadBuilder({
                   </select>
                 </div>
 
-                {/* Model */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`model-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       2. Current Model
                     </label>
                     {isInferred("modelId") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -267,10 +265,10 @@ export function WorkloadBuilder({
                     onChange={(e) =>
                       updateLine(line.id, { modelId: e.target.value }, "modelId")
                     }
-                    className={`w-full rounded-lg border bg-[#0d1422] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent-primary)] focus:outline-none ${
                       isInferred("modelId")
                         ? "border-amber-500/70"
-                        : "border-slate-700"
+                        : "border-[var(--border-card)]"
                     }`}
                   >
                     {providerModels.map((m) => (
@@ -281,17 +279,16 @@ export function WorkloadBuilder({
                   </select>
                 </div>
 
-                {/* Task Type */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`task-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       3. Task Type
                     </label>
                     {isInferred("taskType") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -306,7 +303,7 @@ export function WorkloadBuilder({
                         "taskType"
                       )
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-[#0d1422] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent-primary)] focus:outline-none"
                   >
                     {(Object.keys(TASK_TYPE_LABELS) as TaskType[]).map((t) => (
                       <option key={t} value={t}>
@@ -316,17 +313,16 @@ export function WorkloadBuilder({
                   </select>
                 </div>
 
-                {/* Quality Requirement */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`quality-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       4. Quality Tolerance
                     </label>
                     {isInferred("qualityRequirement") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -344,7 +340,7 @@ export function WorkloadBuilder({
                         "qualityRequirement"
                       )
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-[#0d1422] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent-primary)] focus:outline-none"
                   >
                     {QUALITY_OPTIONS.map((q) => (
                       <option key={q.value} value={q.value}>
@@ -354,17 +350,16 @@ export function WorkloadBuilder({
                   </select>
                 </div>
 
-                {/* Monthly Requests */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`req-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       5. Requests / Month
                     </label>
                     {isInferred("monthlyRequests") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -387,24 +382,23 @@ export function WorkloadBuilder({
                         "monthlyRequests"
                       )
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-[#0d1422] px-3 py-2 font-mono text-sm text-white tabular-nums focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3 py-2 font-mono text-sm text-[var(--text-main)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none"
                   />
-                  <span className="mt-1 block text-[11px] text-slate-400">
+                  <span className="mt-1 block text-[11px] text-[var(--text-muted)]">
                     Total API calls per 30-day month
                   </span>
                 </div>
 
-                {/* Avg Input Tokens */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`in-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       6. Avg Input Tokens
                     </label>
                     {isInferred("avgInputTokens") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -427,28 +421,27 @@ export function WorkloadBuilder({
                         "avgInputTokens"
                       )
                     }
-                    className={`w-full rounded-lg border bg-[#0d1422] px-3 py-2 font-mono text-sm text-white tabular-nums focus:border-emerald-400 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[var(--bg-secondary)] px-3 py-2 font-mono text-sm text-[var(--text-main)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none ${
                       isInferred("avgInputTokens")
                         ? "border-amber-500/70"
-                        : "border-slate-700"
+                        : "border-[var(--border-card)]"
                     }`}
                   />
-                  <span className="mt-1 block text-[11px] text-slate-400">
+                  <span className="mt-1 block text-[11px] text-[var(--text-muted)]">
                     ~750 words ≈ 1,000 tokens
                   </span>
                 </div>
 
-                {/* Avg Output Tokens */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label
                       htmlFor={`out-${line.id}`}
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text-main)]"
                     >
                       7. Avg Output Tokens
                     </label>
                     {isInferred("avgOutputTokens") && (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">
                         Inferred
                       </span>
                     )}
@@ -471,28 +464,27 @@ export function WorkloadBuilder({
                         "avgOutputTokens"
                       )
                     }
-                    className={`w-full rounded-lg border bg-[#0d1422] px-3 py-2 font-mono text-sm text-white tabular-nums focus:border-emerald-400 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[var(--bg-secondary)] px-3 py-2 font-mono text-sm text-[var(--text-main)] tabular-nums focus:border-[var(--accent-primary)] focus:outline-none ${
                       isInferred("avgOutputTokens")
                         ? "border-amber-500/70"
-                        : "border-slate-700"
+                        : "border-[var(--border-card)]"
                     }`}
                   />
-                  <span className="mt-1 block text-[11px] text-slate-400">
+                  <span className="mt-1 block text-[11px] text-[var(--text-muted)]">
                     Avg reply length per call
                   </span>
                 </div>
 
-                {/* Caching & Batch sliders */}
-                <div className="space-y-3 rounded-lg border border-slate-800 bg-[#0d1422]/70 p-3">
+                <div className="space-y-3 rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] p-3">
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
                       <label
                         htmlFor={`cache-${line.id}`}
-                        className="font-semibold text-slate-200"
+                        className="font-semibold text-[var(--text-main)]"
                       >
                         Repeated Prompt %
                       </label>
-                      <span className="font-mono font-semibold text-cyan-300 tabular-nums">
+                      <span className="font-mono font-bold text-[var(--accent-primary)] tabular-nums">
                         {Math.round(line.cacheShare * 100)}%
                       </span>
                     </div>
@@ -512,7 +504,7 @@ export function WorkloadBuilder({
                       }
                       className="w-full cursor-pointer"
                     />
-                    <span className="block text-[10px] text-slate-400">
+                    <span className="block text-[10px] text-[var(--text-muted)]">
                       System prompt / shared RAG prefix for caching
                     </span>
                   </div>
@@ -520,11 +512,11 @@ export function WorkloadBuilder({
                     <div className="flex items-center justify-between text-xs mb-1">
                       <label
                         htmlFor={`batch-${line.id}`}
-                        className="font-semibold text-slate-200"
+                        className="font-semibold text-[var(--text-main)]"
                       >
                         Async 24h Batch %
                       </label>
-                      <span className="font-mono font-semibold text-emerald-300 tabular-nums">
+                      <span className="font-mono font-bold text-[#8B5CF6] tabular-nums">
                         {Math.round(line.batchShare * 100)}%
                       </span>
                     </div>
@@ -544,7 +536,7 @@ export function WorkloadBuilder({
                       }
                       className="w-full cursor-pointer"
                     />
-                    <span className="block text-[10px] text-slate-400">
+                    <span className="block text-[10px] text-[var(--text-muted)]">
                       Nightly / background jobs (50% off Batch API)
                     </span>
                   </div>
@@ -555,15 +547,15 @@ export function WorkloadBuilder({
         })}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5">
-        <p className="text-xs text-slate-300">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-card)] pt-5">
+        <p className="text-xs text-[var(--text-muted)]">
           Every number below is computed deterministically from verified Dec 2026 provider pricing.
         </p>
 
         <button
           type="button"
           onClick={onConfirmAndCalculate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/25 hover:opacity-90 transition-opacity"
         >
           {needsReviewConfirmation ? (
             <>

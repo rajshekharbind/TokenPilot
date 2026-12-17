@@ -74,25 +74,25 @@ async function PublicReportContent({
 
   return (
     <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-card)] pb-5">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium">
+          <div className="flex items-center gap-2 text-xs text-[var(--accent-primary)] font-medium">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Public Optimization Report · ID #{record.publicId}</span>
-            <span className="text-slate-500">·</span>
-            <span className="text-slate-400">{createdLabel}</span>
+            <span className="text-[var(--text-muted)]">·</span>
+            <span className="text-[var(--text-muted)]">{createdLabel}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-main)]">
             LLM Cost Optimization Breakdown
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--text-muted)]">
             Email, company name, and contact metadata are strictly excluded from public report URLs.
           </p>
         </div>
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent-primary-ink)] shadow-md shadow-[#00D4FF]/20 hover:opacity-90 transition-opacity"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Analyze Your Own Workload
@@ -110,11 +110,11 @@ export default function PublicReportPage({
   params: Promise<{ publicId: string }>;
 }) {
   return (
-    <div className="min-h-screen flex flex-col text-slate-100">
+    <div className="min-h-screen flex flex-col text-[var(--text-main)]">
       <Navbar />
       <Suspense
         fallback={
-          <div className="mx-auto w-full max-w-7xl px-4 py-12 text-sm text-slate-400">
+          <div className="mx-auto w-full max-w-7xl px-4 py-12 text-sm text-[var(--text-muted)]">
             Loading optimization report...
           </div>
         }

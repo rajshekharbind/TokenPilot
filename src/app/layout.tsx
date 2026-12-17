@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NetworkBackdrop } from "@/components/NetworkBackdrop";
 import "./globals.css";
 
 const siteUrl =
@@ -33,8 +34,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark h-full antialiased">
-      <body className="min-h-full bg-[#090b0f] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200 flex flex-col">
+    <html lang="en" data-theme="dark" suppressHydrationWarning className="h-full antialiased">
+      <body className="min-h-full flex flex-col selection:bg-[#00D4FF]/25 selection:text-[var(--text-main)]">
+        <NetworkBackdrop />
         {children}
       </body>
     </html>

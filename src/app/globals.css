@@ -1,16 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #060a13;
-  --foreground: #f8fafc;
-  --surface: #0d1422;
-  --surface-elevated: #131c2e;
-  --border: #1e2b42;
+:root,
+[data-theme="dark"] {
+  --bg-main: #050816;
+  --bg-secondary: #0b1225;
+  --bg-inset: #070d1c;
+  --bg-hover: #121c36;
+  --border-card: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(0, 212, 255, 0.35);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-primary: #00d4ff;
+  --accent-primary-ink: #031522;
+  --accent-ai: #8b5cf6;
+  --accent-success: #10b981;
+  --accent-warn: #f59e0b;
+  --accent-coral: #fb7185;
+  --card-shadow:
+    0 20px 45px -18px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 0 rgba(0, 212, 255, 0.12) inset;
+  --inset-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) inset;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-inset: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --border-card: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(2, 132, 199, 0.38);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #0284c7;
+  --accent-primary-ink: #ffffff;
+  --accent-ai: #7c3aed;
+  --accent-success: #059669;
+  --accent-warn: #d97706;
+  --accent-coral: #e11d48;
+  --card-shadow:
+    0 14px 34px -14px rgba(15, 23, 42, 0.12),
+    0 2px 6px -1px rgba(15, 23, 42, 0.06),
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+  --inset-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) inset;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-main);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
@@ -20,14 +59,38 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 85% 15%, rgba(6, 182, 212, 0.10), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 15% 45%, rgba(99, 102, 241, 0.07), transparent 70%);
-  background-attachment: fixed;
-  color: var(--foreground);
+  background-color: var(--bg-main);
+  color: var(--text-main);
   font-family: var(--font-sans);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 20% -5%, rgba(0, 212, 255, 0.13), transparent 68%),
+    radial-gradient(ellipse 65% 40% at 85% 5%, rgba(139, 92, 246, 0.14), transparent 68%),
+    radial-gradient(ellipse 50% 35% at 50% 55%, rgba(0, 212, 255, 0.05), transparent 70%);
+  background-attachment: fixed;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 15% -5%, rgba(0, 212, 255, 0.10), transparent 65%),
+    radial-gradient(ellipse 65% 35% at 85% 0%, rgba(139, 92, 246, 0.09), transparent 65%);
+  background-attachment: fixed;
+}
+
+.card-3d {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--card-shadow);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.inset-3d {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--inset-shadow);
 }
 
 .tabular-nums {
@@ -35,5 +98,5 @@ body {
 }
 
 input[type="range"] {
-  accent-color: #10b981;
+  accent-color: var(--accent-primary);
 }

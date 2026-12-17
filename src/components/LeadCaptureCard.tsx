@@ -167,73 +167,71 @@ export function LeadCaptureCard({
   return (
     <section
       aria-label="Save and Share Report"
-      className={`rounded-2xl border p-5 sm:p-7 shadow-2xl shadow-black/40 ${
+      className={`card-3d rounded-2xl p-5 sm:p-7 ${
         isHighSavings
-          ? "border-emerald-500/45 bg-gradient-to-br from-emerald-950/45 via-[#0d1422] to-[#0d1422]"
+          ? "border-[#00D4FF]/45"
           : isLowSavings
-            ? "border-cyan-500/35 bg-[#0d1422]/95"
-            : "border-slate-700/70 bg-[#0d1422]/95"
+            ? "border-[#8B5CF6]/40"
+            : ""
       }`}
     >
       <div className="grid gap-6 lg:grid-cols-5">
-        {/* Left pitch */}
         <div className="lg:col-span-2 space-y-3">
           {isHighSavings ? (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/40 px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                 High-Savings Workload (&gt;$1,000/mo)
               </span>
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-[var(--text-main)]">
                 Capture ${Math.round(report.monthlySavings).toLocaleString()}/mo with Meterline
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 At your volume, Meterline&apos;s committed-use API capacity (20% flat off list) and drop-in OpenAI-compatible routing gateway can automate these savings in under an hour. Save your report and optionally request a 15-minute architecture review.
               </p>
             </>
           ) : isLowSavings ? (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-semibold text-cyan-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 px-3 py-1 text-xs font-semibold text-[#8B5CF6]">
                 <Bell className="h-3.5 w-3.5" aria-hidden="true" />
                 Already Lean Stack (&lt;$50/mo savings)
               </span>
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-[var(--text-main)]">
                 Your stack is already efficient — no fake savings here
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 You&apos;re already using cost-effective models or low token volume. Leave your email and we&apos;ll notify you only when OpenAI, Anthropic, Gemini, DeepSeek, or Groq cut prices on models in your stack.
               </p>
             </>
           ) : (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-xs font-semibold text-slate-300">
-                <Mail className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/35 px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 Save &amp; Share Results
               </span>
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-[var(--text-main)]">
                 Email this breakdown or share a public link
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Share a clean, PII-free link with your engineering team or founders. Your email and company name are strictly stripped from all public report URLs.
               </p>
             </>
           )}
 
-          {/* Quick public share & PDF download buttons */}
           <div className="pt-2 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleQuickShare}
                 disabled={sharingQuick}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#090b0f] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors"
+                className="inset-3d inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors"
               >
                 {sharingQuick ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : copied ? (
                   <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 ) : (
-                  <Share2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <Share2 className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                 )}
                 {copied
                   ? "Public link copied!"
@@ -246,9 +244,9 @@ export function LeadCaptureCard({
             </div>
 
             {shareUrl && (
-              <div className="rounded-xl border border-emerald-500/30 bg-[#090b0f] p-3 space-y-2">
+              <div className="inset-3d rounded-xl border-[#00D4FF]/35 p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-mono text-xs text-emerald-300">
+                  <span className="truncate font-mono text-xs text-[var(--accent-primary)]">
                     {shareUrl}
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -256,7 +254,7 @@ export function LeadCaptureCard({
                       type="button"
                       onClick={() => copyUrl(shareUrl)}
                       aria-label="Copy report URL"
-                      className="rounded-md bg-slate-800 p-1.5 text-slate-300 hover:text-white"
+                      className="rounded-md bg-[var(--bg-secondary)] border border-[var(--border-card)] p-1.5 text-[var(--text-main)]"
                     >
                       {copied ? (
                         <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -269,18 +267,18 @@ export function LeadCaptureCard({
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Open public report in new tab"
-                      className="rounded-md bg-slate-800 p-1.5 text-slate-300 hover:text-white"
+                      className="rounded-md bg-[var(--bg-secondary)] border border-[var(--border-card)] p-1.5 text-[var(--text-main)]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
                   <a
                     href={xShareHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-cyan-400 hover:underline"
+                    className="text-[var(--accent-primary)] hover:underline"
                   >
                     Share on X
                   </a>
@@ -292,18 +290,17 @@ export function LeadCaptureCard({
           </div>
         </div>
 
-        {/* Right form */}
         <form
           onSubmit={handleLeadSubmit}
-          className="lg:col-span-3 rounded-xl border border-slate-800 bg-[#090b0f] p-4 sm:p-5 space-y-4"
+          className="inset-3d lg:col-span-3 rounded-xl p-4 sm:p-5 space-y-4"
         >
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label
                 htmlFor="lead-email"
-                className="block text-xs font-medium text-slate-300 mb-1"
+                className="block text-xs font-medium text-[var(--text-main)] mb-1"
               >
-                Work or Personal Email <span className="text-emerald-400">*</span>
+                Work or Personal Email <span className="text-[var(--accent-primary)]">*</span>
               </label>
               <input
                 id="lead-email"
@@ -312,14 +309,14 @@ export function LeadCaptureCard({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@company.com"
-                className="w-full rounded-lg border border-slate-700/80 bg-[#11161f] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3.5 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-company"
-                className="block text-xs font-medium text-slate-400 mb-1"
+                className="block text-xs font-medium text-[var(--text-muted)] mb-1"
               >
                 Company (optional)
               </label>
@@ -330,14 +327,14 @@ export function LeadCaptureCard({
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Acme AI"
-                className="w-full rounded-lg border border-slate-700/80 bg-[#11161f] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3.5 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-role"
-                className="block text-xs font-medium text-slate-400 mb-1"
+                className="block text-xs font-medium text-[var(--text-muted)] mb-1"
               >
                 Role (optional)
               </label>
@@ -348,14 +345,14 @@ export function LeadCaptureCard({
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="CTO / Staff Engineer"
-                className="w-full rounded-lg border border-slate-700/80 bg-[#11161f] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3.5 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
             <div className="sm:col-span-2">
               <label
                 htmlFor="lead-spend-band"
-                className="block text-xs font-medium text-slate-400 mb-1"
+                className="block text-xs font-medium text-[var(--text-muted)] mb-1"
               >
                 Current Monthly LLM Spend Band (optional)
               </label>
@@ -363,7 +360,7 @@ export function LeadCaptureCard({
                 id="lead-spend-band"
                 value={spendBand}
                 onChange={(e) => setSpendBand(e.target.value)}
-                className="w-full rounded-lg border border-slate-700/80 bg-[#11161f] px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-secondary)] px-3.5 py-2 text-sm text-[var(--text-main)] focus:border-[var(--accent-primary)] focus:outline-none"
               >
                 <option value="">Prefer not to say</option>
                 <option value="under_500">Under $500 / mo</option>
@@ -375,12 +372,12 @@ export function LeadCaptureCard({
             </div>
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+          <label className="flex items-start gap-2.5 text-xs text-[var(--text-muted)] cursor-pointer">
             <input
               type="checkbox"
               checked={subscribePriceAlerts}
               onChange={(e) => setSubscribePriceAlerts(e.target.checked)}
-              className="mt-0.5 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500"
+              className="mt-0.5 rounded border-[var(--border-card)] bg-[var(--bg-secondary)]"
             />
             <span>
               Notify me when OpenAI, Anthropic, Google, Mistral, DeepSeek, or Groq drop prices for models in my stack.
@@ -392,8 +389,8 @@ export function LeadCaptureCard({
               role="status"
               className={`rounded-lg border px-3.5 py-2.5 text-xs ${
                 feedback.type === "error"
-                  ? "border-red-500/30 bg-red-500/10 text-red-200"
-                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                  ? "border-rose-500/35 bg-rose-500/10 text-rose-400"
+                  : "border-[#00D4FF]/35 bg-[#00D4FF]/10 text-[var(--accent-primary)]"
               }`}
             >
               {feedback.text}
@@ -403,7 +400,7 @@ export function LeadCaptureCard({
           <button
             type="submit"
             disabled={savingLead}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/25 hover:opacity-90 disabled:opacity-60 transition-opacity"
           >
             {savingLead ? (
               <>

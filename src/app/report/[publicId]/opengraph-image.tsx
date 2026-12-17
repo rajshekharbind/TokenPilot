@@ -51,7 +51,7 @@ export default async function OpenGraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #090b0f 0%, #0f1722 100%)",
+          background: "linear-gradient(135deg, #050816 0%, #0b1225 100%)",
           color: "#f8fafc",
           padding: "56px 64px",
           fontFamily: "sans-serif",
@@ -71,19 +71,19 @@ export default async function OpenGraphImage({
                 width: "44px",
                 height: "44px",
                 borderRadius: "10px",
-                background: "rgba(16, 185, 129, 0.18)",
-                border: "1px solid rgba(16, 185, 129, 0.5)",
+                background: "rgba(0, 212, 255, 0.18)",
+                border: "1px solid rgba(0, 212, 255, 0.55)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#34d399",
+                color: "#00d4ff",
                 fontSize: "24px",
                 fontWeight: 800,
               }}
             >
               T
             </div>
-            <span style={{ fontSize: "28px", fontWeight: 700, color: "#ffffff" }}>
+            <span style={{ fontSize: "28px", fontWeight: 700, color: "#f8fafc" }}>
               TokenPilot
             </span>
           </div>
@@ -92,9 +92,9 @@ export default async function OpenGraphImage({
               display: "flex",
               padding: "8px 18px",
               borderRadius: "999px",
-              background: "rgba(16, 185, 129, 0.15)",
-              border: "1px solid rgba(16, 185, 129, 0.4)",
-              color: "#34d399",
+              background: "rgba(139, 92, 246, 0.18)",
+              border: "1px solid rgba(139, 92, 246, 0.5)",
+              color: "#c4b5fd",
               fontSize: "18px",
               fontWeight: 600,
             }}
