@@ -166,12 +166,12 @@ export function LeadCaptureCard({
   return (
     <section
       aria-label="Save and Share Report"
-      className={`rounded-2xl border p-5 sm:p-6 ${
+      className={`rounded-2xl border p-5 sm:p-7 shadow-2xl shadow-black/40 ${
         isHighSavings
-          ? "border-emerald-500/40 bg-gradient-to-br from-emerald-950/40 via-[#11161f] to-[#11161f]"
+          ? "border-emerald-500/45 bg-gradient-to-br from-emerald-950/45 via-[#0d1422] to-[#0d1422]"
           : isLowSavings
-            ? "border-cyan-500/30 bg-[#11161f]"
-            : "border-slate-800 bg-[#11161f]"
+            ? "border-cyan-500/35 bg-[#0d1422]/95"
+            : "border-slate-700/70 bg-[#0d1422]/95"
       }`}
     >
       <div className="grid gap-6 lg:grid-cols-5">

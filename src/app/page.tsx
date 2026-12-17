@@ -1,4 +1,16 @@
-import { CheckCircle2, Lock, Shield, Zap } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  CheckCircle2,
+  Cpu,
+  FileSpreadsheet,
+  Layers,
+  Lock,
+  Share2,
+  Shield,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { OptimizerApp } from "@/components/OptimizerApp";
 import { MODEL_CATALOG, PROVIDERS } from "@/lib/pricing/catalog";
@@ -28,40 +40,178 @@ const FAQS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b0f] text-slate-100">
+    <div className="min-h-screen flex flex-col text-slate-100">
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-14">
-        {/* Hero */}
-        <section className="space-y-5 pt-2">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              6 Providers · {MODEL_CATALOG.length} Models · Verified Dec 2026 Pricing
-            </span>
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8 space-y-14">
+        {/* Impact Hero with Before -> After Visual Preview */}
+        <section className="grid gap-8 lg:grid-cols-12 lg:items-center pt-2">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                Free LLM FinOps Calculator · 6 Providers · {MODEL_CATALOG.length} Models
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+              Cut your LLM API bill without sacrificing output quality.
+            </h1>
+
+            <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
+              Most teams send every prompt—including simple classification and summaries—to expensive frontier models. Describe your AI workload in plain English or upload a CSV to uncover real, non-overlapping monthly savings in 30 seconds.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#analyzer"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 hover:bg-emerald-400 transition-all"
+              >
+                Start Free Cost Audit
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#0d1422] px-4 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
+              >
+                How It Works (3 Steps)
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 pt-1">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                Instant breakdown before email
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                No login or API keys
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Shield className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                Zero double-counting math
+              </span>
+            </div>
           </div>
 
-          <h1 className="max-w-3xl text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-            Cut your LLM API bill without sacrificing output quality.
-          </h1>
-          <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-            Describe your AI workload in plain English or import a usage CSV. Get a deterministic, zero-double-counting savings breakdown in 30 seconds.
-          </p>
+          {/* Right: Instant Visual Explanation Card */}
+          <aside
+            aria-label="Example Audit Impact Preview"
+            className="lg:col-span-5 rounded-2xl border border-slate-700/80 bg-[#0d1422]/95 p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                What TokenPilot Shows You
+              </span>
+              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                Sample Output
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Instant results before email
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              No API keys required
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Shield className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Works 100% with AI turned off
-            </span>
-          </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-orange-500/25 bg-[#060a13] p-3.5">
+                <div className="text-[11px] text-slate-400">Before (All Frontier)</div>
+                <div className="mt-1 font-mono text-2xl font-extrabold text-orange-300 tabular-nums">
+                  $2,400/mo
+                </div>
+                <div className="mt-0.5 text-[11px] text-slate-400">
+                  No caching · No batch
+                </div>
+              </div>
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-3.5">
+                <div className="text-[11px] text-emerald-200">After Optimization</div>
+                <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-400 tabular-nums">
+                  $420/mo
+                </div>
+                <div className="mt-0.5 text-[11px] font-semibold text-emerald-300">
+                  Save ~82% ($23,760/yr)
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                4 Capabilities Built In
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#060a13] px-3 py-2 text-slate-200">
+                  <Cpu className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span>Cheaper Quality Models</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#060a13] px-3 py-2 text-slate-200">
+                  <Sparkles className="h-3.5 w-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+                  <span>Plain-English AI Intake</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#060a13] px-3 py-2 text-slate-200">
+                  <FileSpreadsheet className="h-3.5 w-3.5 text-blue-400 shrink-0" aria-hidden="true" />
+                  <span>Console CSV Import</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#060a13] px-3 py-2 text-slate-200">
+                  <Share2 className="h-3.5 w-3.5 text-violet-400 shrink-0" aria-hidden="true" />
+                  <span>Shareable PII-Free URL</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        {/* Clear 3-Step How It Works Guide */}
+        <section
+          id="how-it-works"
+          aria-label="How TokenPilot Works"
+          className="grid gap-4 md:grid-cols-3"
+        >
+          {[
+            {
+              step: "Step 1",
+              title: "Describe or Import Workload",
+              desc: "Type your AI setup in plain English (e.g. '40k support chats/mo on GPT-4'), pick a preset, or upload an OpenAI / Anthropic CSV.",
+              badge: "AI Optional · Manual Fallback",
+              accent: "text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
+            },
+            {
+              step: "Step 2",
+              title: "Verify & Set Quality Bar",
+              desc: "Review extracted token counts and set whether each task must stay frontier, balanced, or cheapest viable—your form auto-saves locally.",
+              badge: "Editable Before Math Runs",
+              accent: "text-cyan-300 border-cyan-500/30 bg-cyan-500/10",
+            },
+            {
+              step: "Step 3",
+              title: "Compare Models & Share Report",
+              desc: "See exact monthly & annual savings across 5 non-overlapping levers, top 3 alternative models, and export a shareable public link.",
+              badge: "Zero Double-Counting",
+              accent: "text-violet-300 border-violet-500/30 bg-violet-500/10",
+            },
+          ].map((item, idx) => (
+            <div
+              key={item.step}
+              className="rounded-2xl border border-slate-800 bg-[#0d1422]/90 p-5 flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${item.accent}`}
+                  >
+                    {item.step}
+                  </span>
+                  {idx < 2 && (
+                    <ArrowRight
+                      className="hidden md:block h-4 w-4 text-slate-600"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <h2 className="text-base font-bold text-white">{item.title}</h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+              <div className="text-[11px] font-medium text-slate-400 pt-1 border-t border-slate-800/80">
+                {item.badge}
+              </div>
+            </div>
+          ))}
         </section>
 
         {/* Interactive Analyzer + Results + Lead Capture */}
@@ -70,15 +220,21 @@ export default function HomePage() {
         {/* Methodology & Provider Coverage */}
         <section
           id="methodology"
-          className="rounded-2xl border border-slate-800 bg-[#11161f] p-6 sm:p-8 space-y-6"
+          className="rounded-2xl border border-slate-700/70 bg-[#0d1422]/95 p-6 sm:p-8 space-y-6"
         >
-          <div className="space-y-1.5">
-            <h2 className="text-xl font-bold text-white">
-              Defensible Math: How We Prevent Double-Counting
-            </h2>
-            <p className="text-sm text-slate-400">
-              Optimizations compound on the remaining spend in strict order—never stacked naively on top of list prices.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Transparent FinOps Engine</span>
+              </div>
+              <h2 className="text-xl font-bold text-white">
+                How We Prevent Double-Counting Across 5 Levers
+              </h2>
+              <p className="text-sm text-slate-300">
+                Optimizations compound strictly on remaining spend in order—never stacked naively on old list prices.
+              </p>
+            </div>
           </div>
 
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 text-xs">
@@ -111,33 +267,33 @@ export default function HomePage() {
             ].map((item) => (
               <li
                 key={item.step}
-                className="rounded-xl border border-slate-800 bg-[#090b0f] p-4 space-y-1.5"
+                className="rounded-xl border border-slate-800 bg-[#060a13] p-4 space-y-1.5"
               >
-                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                   {item.step}
                 </div>
-                <div className="text-sm font-semibold text-white">
+                <div className="text-sm font-bold text-white">
                   {item.title}
                 </div>
-                <p className="text-slate-400 leading-relaxed">{item.body}</p>
+                <p className="text-slate-300 leading-relaxed">{item.body}</p>
               </li>
             ))}
           </ol>
 
           <div className="border-t border-slate-800 pt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-              Supported Providers (Flagship, Mid-Tier &amp; Smallest)
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">
+              Supported Providers (Flagship, Mid-Tier &amp; Smallest Models)
             </h3>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {PROVIDERS.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-xl border border-slate-800/80 bg-[#090b0f] px-4 py-3"
+                  className="rounded-xl border border-slate-800 bg-[#060a13] px-4 py-3"
                 >
-                  <div className="text-sm font-semibold text-white">
+                  <div className="text-sm font-bold text-white">
                     {p.label}
                   </div>
-                  <div className="text-xs text-slate-400">{p.tagline}</div>
+                  <div className="text-xs text-slate-300">{p.tagline}</div>
                 </div>
               ))}
             </div>
@@ -147,13 +303,13 @@ export default function HomePage() {
         {/* Social Proof (explicitly labeled as illustrative/mocked) */}
         <section
           aria-label="Example Team Outcomes"
-          className="rounded-2xl border border-slate-800 bg-[#11161f] p-6 sm:p-8 space-y-4"
+          className="rounded-2xl border border-slate-700/70 bg-[#0d1422]/95 p-6 sm:p-8 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold text-white">
               How Engineering Teams Use TokenPilot
             </h2>
-            <span className="rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-0.5 text-[11px] text-slate-400">
+            <span className="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-0.5 text-[11px] text-slate-300">
               Illustrative Scenarios (Mocked Social Proof)
             </span>
           </div>
@@ -177,9 +333,9 @@ export default function HomePage() {
             ].map((item, idx) => (
               <blockquote
                 key={idx}
-                className="rounded-xl border border-slate-800 bg-[#090b0f] p-4 flex flex-col justify-between gap-3"
+                className="rounded-xl border border-slate-800 bg-[#060a13] p-4 flex flex-col justify-between gap-3"
               >
-                <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                <p className="text-slate-200 leading-relaxed text-xs sm:text-sm">
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <footer className="text-xs font-medium text-slate-400">
@@ -199,10 +355,10 @@ export default function HomePage() {
             {FAQS.map((faq) => (
               <div
                 key={faq.q}
-                className="rounded-2xl border border-slate-800 bg-[#11161f] p-5 space-y-2"
+                className="rounded-2xl border border-slate-700/70 bg-[#0d1422]/95 p-5 space-y-2"
               >
-                <h3 className="text-sm font-semibold text-white">{faq.q}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <h3 className="text-sm font-bold text-white">{faq.q}</h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {faq.a}
                 </p>
               </div>
@@ -211,7 +367,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-800/80 bg-[#090b0f] py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-800/80 bg-[#060a13]/90 py-6 text-center text-xs text-slate-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
           <span>
             TokenPilot · Built for Meterline (fictional FinOps assignment)

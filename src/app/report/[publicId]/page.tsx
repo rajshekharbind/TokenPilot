@@ -110,7 +110,7 @@ export default function PublicReportPage({
   params: Promise<{ publicId: string }>;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b0f] text-slate-100">
+    <div className="min-h-screen flex flex-col text-slate-100">
       <Navbar />
       <Suspense
         fallback={

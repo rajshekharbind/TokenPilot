@@ -14,11 +14,13 @@ import { WorkloadLineInput } from "@/lib/pricing/types";
 
 export const PRESET_WORKLOADS: Array<{
   label: string;
+  tag: string;
   description: string;
   lines: WorkloadLineInput[];
 }> = [
   {
     label: "Support Bot + Nightly Tagger",
+    tag: "Most Popular",
     description: "40k chats/mo on GPT-6.3 Astra + 200k nightly ticket tags",
     lines: [
       {
@@ -51,6 +53,7 @@ export const PRESET_WORKLOADS: Array<{
   },
   {
     label: "AI Coding & RAG Copilot",
+    tag: "High Volume",
     description: "60k code edits on Claude Opus 5.5 + 120k RAG Q&A calls",
     lines: [
       {
@@ -83,6 +86,7 @@ export const PRESET_WORKLOADS: Array<{
   },
   {
     label: "Already Lean Stack (<$50/mo)",
+    tag: "Efficiency Test",
     description: "Small classification job already on Llama 3.1 8B",
     lines: [
       {
@@ -175,7 +179,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
       onApplyExtractedLines(data.lines, data.flaggedMissing ?? [], "ai");
       setStatusMessage({
         type: "info",
-        text: `Extracted ${data.lines.length} workload line(s). Review the highlighted inferred fields below and click "Run Cost Optimization" when ready.`,
+        text: `Extracted ${data.lines.length} workload line(s). Review the highlighted inferred fields below, then click "Confirm & Calculate Savings".`,
       });
     } catch {
       setStatusMessage({
@@ -195,7 +199,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
       onApplyExtractedLines(parsed.lines, parsed.warnings, "csv");
       setStatusMessage({
         type: "info",
-        text: `Imported ${parsed.lines.length} workload line(s) from ${parsed.detectedFormat.toUpperCase()} CSV. Review task types and click "Run Cost Optimization".`,
+        text: `Imported ${parsed.lines.length} workload line(s) from ${parsed.detectedFormat.toUpperCase()} CSV. Review task types below and click "Confirm & Calculate Savings".`,
       });
     } catch (err) {
       setStatusMessage({
@@ -230,32 +234,37 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
   return (
     <section
       aria-label="Workload Intake Options"
-      className="rounded-2xl border border-slate-800 bg-[#11161f] p-5 sm:p-6 shadow-xl shadow-black/30"
+      className="rounded-2xl border border-slate-700/70 bg-[#0d1422]/95 p-5 sm:p-7 shadow-2xl shadow-black/40"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-        <div>
-          <h2 className="text-lg font-semibold text-white">
-            1. Describe or Load Your Workload
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400">
-            Start with plain English, load a realistic preset, or import an OpenAI / Anthropic usage CSV.
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-xs font-bold text-emerald-300">
+              1
+            </span>
+            <h2 className="text-lg sm:text-xl font-bold text-white">
+              Choose How to Enter Your LLM Workload
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-300">
+            Don&apos;t know your exact token counts? Describe your app in plain English, pick a starter preset, or import a billing CSV.
           </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Input mode"
-          className="inline-flex rounded-xl border border-slate-800 bg-[#090b0f] p-1"
+          className="inline-flex flex-wrap rounded-xl border border-slate-700/80 bg-[#060a13] p-1 gap-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "ai"}
             onClick={() => setActiveTab("ai")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "ai"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-emerald-500 text-slate-950 shadow-sm"
+                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -266,24 +275,24 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             role="tab"
             aria-selected={activeTab === "manual"}
             onClick={() => setActiveTab("manual")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "manual"
-                ? "bg-slate-800 text-white border border-slate-700"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-slate-200 text-slate-950 shadow-sm"
+                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            Presets & Manual
+            Presets &amp; Manual
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "csv"}
             onClick={() => setActiveTab("csv")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "csv"
-                ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-cyan-400 text-slate-950 shadow-sm"
+                : "text-slate-300 hover:text-white hover:bg-slate-800/70"
             }`}
           >
             <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
@@ -297,10 +306,10 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
           role="status"
           className={`mt-4 flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
             statusMessage.type === "error"
-              ? "border-red-500/30 bg-red-500/10 text-red-200"
+              ? "border-red-500/40 bg-red-500/10 text-red-200"
               : statusMessage.type === "warning"
-                ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
+                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
           }`}
         >
           <AlertTriangle
@@ -312,16 +321,16 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
       )}
 
       {activeTab === "ai" && (
-        <form onSubmit={handleAiExtract} className="mt-4 space-y-3">
+        <form onSubmit={handleAiExtract} className="mt-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <label
               htmlFor="plain-english-intake"
-              className="text-xs font-medium uppercase tracking-wider text-slate-400"
+              className="text-xs font-semibold uppercase tracking-wider text-emerald-300"
             >
-              Describe your models, volume, and prompts
+              Describe your models, monthly requests, and prompt style
             </label>
             <span className="text-xs tabular-nums text-slate-400">
-              {description.length}/2000
+              {description.length} / 2,000 chars
             </span>
           </div>
           <textarea
@@ -331,20 +340,20 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder='Example: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'
-            className="w-full rounded-xl border border-slate-700/80 bg-[#090b0f] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-400">Try an example:</span>
+              <span className="text-xs text-slate-400">Quick fill:</span>
               {SAMPLE_PROMPTS.map((sample, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setDescription(sample)}
-                  className="rounded-lg border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-600 hover:text-white transition-colors"
+                  className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors"
                 >
-                  Sample #{idx + 1}
+                  Example #{idx + 1}
                 </button>
               ))}
             </div>
@@ -352,7 +361,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 disabled:opacity-60 transition-all"
             >
               {loading ? (
                 <>
@@ -367,16 +376,16 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
               )}
             </button>
           </div>
-          <p className="text-[11px] text-slate-400">
-            AI is used strictly to parse your text into structured fields. All pricing, quality matching, and savings math run in deterministic code after you review.
+          <p className="text-xs text-slate-400">
+            AI only structures your text into editable fields below. All prices and savings are calculated with deterministic math after you review.
           </p>
         </form>
       )}
 
       {activeTab === "manual" && (
-        <div className="mt-4 space-y-3">
-          <p className="text-xs text-slate-400">
-            Click a realistic preset to populate the workload editor below, or edit lines directly without using AI:
+        <div className="mt-5 space-y-3">
+          <p className="text-xs sm:text-sm text-slate-300">
+            Load one of these realistic templates to populate the calculator instantly, or edit the rows directly below:
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
             {PRESET_WORKLOADS.map((preset) => (
@@ -386,12 +395,17 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
                 onClick={() =>
                   onApplyExtractedLines(preset.lines, [], "manual")
                 }
-                className="rounded-xl border border-slate-800 bg-[#090b0f] p-3.5 text-left hover:border-emerald-500/50 hover:bg-slate-900/90 transition-colors"
+                className="rounded-xl border border-slate-700/80 bg-[#060a13] p-4 text-left hover:border-emerald-400/60 hover:bg-slate-900 transition-all"
               >
-                <div className="text-sm font-semibold text-white">
-                  {preset.label}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-white">
+                    {preset.label}
+                  </span>
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                    {preset.tag}
+                  </span>
                 </div>
-                <div className="mt-1 text-xs text-slate-400">
+                <div className="mt-1.5 text-xs text-slate-400 leading-relaxed">
                   {preset.description}
                 </div>
               </button>
@@ -401,11 +415,11 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
       )}
 
       {activeTab === "csv" && (
-        <div className="mt-4 space-y-3">
+        <div className="mt-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="csv-upload"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-[#090b0f] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-500/50"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-[#060a13] px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/60"
             >
               <Upload className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
               Upload OpenAI / Anthropic Usage CSV
@@ -423,7 +437,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
                 setCsvText(SAMPLE_OPENAI_CSV);
                 handleCsvParse(SAMPLE_OPENAI_CSV);
               }}
-              className="rounded-lg border border-slate-700 bg-slate-800/60 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white"
+              className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white"
             >
               Load Sample OpenAI CSV
             </button>
@@ -434,14 +448,14 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             onChange={(e) => setCsvText(e.target.value)}
             aria-label="Paste CSV usage data"
             placeholder="Paste CSV rows (columns: model, n_requests / requests, input_tokens / n_context_tokens_total, output_tokens / n_generated_tokens_total)..."
-            className="w-full rounded-xl border border-slate-700/80 bg-[#090b0f] px-3.5 py-2.5 font-mono text-xs text-slate-200 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-700 bg-[#060a13] px-3.5 py-2.5 font-mono text-xs text-slate-200 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
           />
           <div className="flex justify-end">
             <button
               type="button"
               onClick={() => handleCsvParse(csvText)}
               disabled={!csvText.trim()}
-              className="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
+              className="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"
             >
               Import CSV Rows
             </button>
