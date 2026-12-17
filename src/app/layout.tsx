@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning className="h-full antialiased">
-      <body className="min-h-full flex flex-col selection:bg-[#00D4FF]/25 selection:text-[var(--text-main)]">
+      <body className="min-h-full flex flex-col selection:bg-[#D6A84B]/30 selection:text-[var(--text-main)]">
         <NetworkBackdrop />
         {children}
       </body>

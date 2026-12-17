@@ -92,7 +92,7 @@ async function PublicReportContent({
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent-primary-ink)] shadow-md shadow-[#00D4FF]/20 hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent-primary-ink)] shadow-md shadow-[#D6A84B]/25 hover:opacity-90 transition-opacity"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Analyze Your Own Workload

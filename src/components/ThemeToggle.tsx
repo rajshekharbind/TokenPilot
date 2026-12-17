@@ -55,12 +55,12 @@ export function ThemeToggle() {
     >
       {theme === "dark" ? (
         <>
-          <Sun className="h-3.5 w-3.5 text-[#00D4FF]" aria-hidden="true" />
+          <Sun className="h-3.5 w-3.5 text-[#D6A84B]" aria-hidden="true" />
           <span className="hidden sm:inline">Light</span>
         </>
       ) : (
         <>
-          <Moon className="h-3.5 w-3.5 text-[#8B5CF6]" aria-hidden="true" />
+          <Moon className="h-3.5 w-3.5 text-[#9A6D16]" aria-hidden="true" />
           <span className="hidden sm:inline">Dark</span>
         </>
       )}

@@ -47,15 +47,15 @@ export default function HomePage() {
         {/* Impact Hero with Before -> After Visual Preview */}
         <section className="grid gap-8 lg:grid-cols-12 lg:items-center pt-2">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#00D4FF]/35 bg-[#00D4FF]/10 px-3.5 py-1 text-xs font-semibold text-[var(--accent-primary)]">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D6A84B]/45 bg-[#D6A84B]/10 px-3.5 py-1 text-xs font-semibold text-gold-bright">
               <Zap className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
-                LLM Cost Intelligence · 6 Providers · {MODEL_CATALOG.length} Models
+                Enterprise AI FinOps · 6 Providers · {MODEL_CATALOG.length} Models
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-main)] leading-[1.1]">
-              Cut your LLM API bill without sacrificing output quality.
+              Cut your <span className="text-gold">LLM API bill</span> without sacrificing output quality.
             </h1>
 
             <p className="max-w-2xl text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
@@ -65,7 +65,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#analyzer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/25 hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#D6A84B]/25 hover:opacity-90 transition-opacity"
               >
                 Start Free Cost Audit
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export default function HomePage() {
                 No login or API keys
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Shield className="h-3.5 w-3.5 text-[#8B5CF6]" aria-hidden="true" />
+                <Shield className="h-3.5 w-3.5 text-gold-bright" aria-hidden="true" />
                 Zero double-counting math
               </span>
             </div>
@@ -102,7 +102,7 @@ export default function HomePage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                 What TokenPilot Shows You
               </span>
-              <span className="rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/35 px-2.5 py-0.5 text-[11px] font-semibold text-[#8B5CF6]">
+              <span className="rounded-full bg-[#D6A84B]/15 border border-[#D6A84B]/40 px-2.5 py-0.5 text-[11px] font-semibold text-gold-bright">
                 Sample Output
               </span>
             </div>
@@ -119,7 +119,7 @@ export default function HomePage() {
                   No caching · No batch
                 </div>
               </div>
-              <div className="inset-3d rounded-xl border-[#00D4FF]/40 p-3.5">
+              <div className="inset-3d rounded-xl border-[#D6A84B]/45 p-3.5">
                 <div className="text-[11px] text-[var(--accent-primary)] font-semibold">
                   After Optimization
                 </div>
@@ -142,7 +142,7 @@ export default function HomePage() {
                   <span>Cheaper Quality Models</span>
                 </div>
                 <div className="inset-3d flex items-center gap-2 rounded-lg px-3 py-2 text-[var(--text-main)]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#8B5CF6] shrink-0" aria-hidden="true" />
+                  <Sparkles className="h-3.5 w-3.5 text-gold-bright shrink-0" aria-hidden="true" />
                   <span>Plain-English AI Intake</span>
                 </div>
                 <div className="inset-3d flex items-center gap-2 rounded-lg px-3 py-2 text-[var(--text-main)]">
@@ -150,7 +150,7 @@ export default function HomePage() {
                   <span>Console CSV Import</span>
                 </div>
                 <div className="inset-3d flex items-center gap-2 rounded-lg px-3 py-2 text-[var(--text-main)]">
-                  <Share2 className="h-3.5 w-3.5 text-[#8B5CF6] shrink-0" aria-hidden="true" />
+                  <Share2 className="h-3.5 w-3.5 text-gold-bright shrink-0" aria-hidden="true" />
                   <span>Shareable URL &amp; PDF</span>
                 </div>
               </div>
@@ -170,14 +170,14 @@ export default function HomePage() {
               title: "Describe or Import Workload",
               desc: "Type your AI setup in plain English (e.g. '40k support chats/mo on GPT-4'), pick a preset, or upload an OpenAI / Anthropic CSV.",
               badge: "AI Optional · Manual Fallback",
-              accent: "text-[#8B5CF6] border-[#8B5CF6]/35 bg-[#8B5CF6]/10",
+              accent: "text-gold-bright border-[#D6A84B]/45 bg-[#D6A84B]/10",
             },
             {
               step: "Step 2",
               title: "Verify & Set Quality Bar",
               desc: "Review extracted token counts and set whether each task must stay frontier, balanced, or cheapest viable—your form auto-saves locally.",
               badge: "Editable Before Math Runs",
-              accent: "text-[var(--accent-primary)] border-[#00D4FF]/35 bg-[#00D4FF]/10",
+              accent: "text-gold-bright border-[#D6A84B]/45 bg-[#D6A84B]/10",
             },
             {
               step: "Step 3",

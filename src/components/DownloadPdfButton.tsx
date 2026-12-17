@@ -49,7 +49,7 @@ export function DownloadPdfButton({
       disabled={downloading}
       className={
         variant === "primary"
-          ? "inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/20 hover:opacity-90 disabled:opacity-60 transition-opacity"
+          ? "inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#D6A84B]/25 hover:opacity-90 disabled:opacity-60 transition-opacity"
           : "inline-flex items-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--bg-inset)] px-3.5 py-2 text-xs font-semibold text-[var(--text-main)] hover:border-[var(--accent-primary)] disabled:opacity-60 transition-colors"
       }
     >

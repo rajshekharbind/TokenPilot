@@ -51,11 +51,11 @@ export default async function OpenGraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #050816 0%, #0b1225 100%)",
-          color: "#f8fafc",
+          background: "linear-gradient(135deg, #090909 0%, #14120d 100%)",
+          color: "#ffffff",
           padding: "56px 64px",
           fontFamily: "sans-serif",
-          border: "2px solid #1e293b",
+          border: "2px solid rgba(214, 168, 75, 0.35)",
         }}
       >
         <div
@@ -71,19 +71,19 @@ export default async function OpenGraphImage({
                 width: "44px",
                 height: "44px",
                 borderRadius: "10px",
-                background: "rgba(0, 212, 255, 0.18)",
-                border: "1px solid rgba(0, 212, 255, 0.55)",
+                background: "rgba(214, 168, 75, 0.2)",
+                border: "1px solid rgba(214, 168, 75, 0.65)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#00d4ff",
+                color: "#d6a84b",
                 fontSize: "24px",
                 fontWeight: 800,
               }}
             >
               T
             </div>
-            <span style={{ fontSize: "28px", fontWeight: 700, color: "#f8fafc" }}>
+            <span style={{ fontSize: "28px", fontWeight: 700, color: "#ffffff" }}>
               TokenPilot
             </span>
           </div>
@@ -92,14 +92,14 @@ export default async function OpenGraphImage({
               display: "flex",
               padding: "8px 18px",
               borderRadius: "999px",
-              background: "rgba(139, 92, 246, 0.18)",
-              border: "1px solid rgba(139, 92, 246, 0.5)",
-              color: "#c4b5fd",
+              background: "rgba(214, 168, 75, 0.16)",
+              border: "1px solid rgba(214, 168, 75, 0.5)",
+              color: "#f2cf7c",
               fontSize: "18px",
               fontWeight: 600,
             }}
           >
-            LLM Cost Intelligence Report
+            Enterprise LLM Cost Report
           </div>
         </div>
 
@@ -119,13 +119,13 @@ export default async function OpenGraphImage({
               style={{
                 fontSize: "86px",
                 fontWeight: 800,
-                color: "#34d399",
+                color: "#d6a84b",
                 lineHeight: 1,
               }}
             >
               {annualDisplay}
             </span>
-            <span style={{ fontSize: "34px", fontWeight: 700, color: "#e2e8f0" }}>
+            <span style={{ fontSize: "34px", fontWeight: 700, color: "#ffffff" }}>
               {pctDisplay}
             </span>
           </div>
@@ -135,8 +135,8 @@ export default async function OpenGraphImage({
           <div
             style={{
               flex: 1,
-              background: "#11161f",
-              border: "1px solid #1e293b",
+              background: "#12110e",
+              border: "1px solid rgba(214, 168, 75, 0.25)",
               borderRadius: "16px",
               padding: "22px 28px",
               display: "flex",
@@ -144,7 +144,7 @@ export default async function OpenGraphImage({
               gap: "6px",
             }}
           >
-            <span style={{ fontSize: "16px", color: "#94a3b8" }}>
+            <span style={{ fontSize: "16px", color: "#a8a29e" }}>
               CURRENT MONTHLY
             </span>
             <span style={{ fontSize: "36px", fontWeight: 700, color: "#fb923c" }}>
@@ -154,8 +154,8 @@ export default async function OpenGraphImage({
           <div
             style={{
               flex: 1,
-              background: "#11161f",
-              border: "1px solid #1e293b",
+              background: "#12110e",
+              border: "1px solid rgba(214, 168, 75, 0.25)",
               borderRadius: "16px",
               padding: "22px 28px",
               display: "flex",
@@ -163,18 +163,18 @@ export default async function OpenGraphImage({
               gap: "6px",
             }}
           >
-            <span style={{ fontSize: "16px", color: "#94a3b8" }}>
+            <span style={{ fontSize: "16px", color: "#a8a29e" }}>
               OPTIMIZED MONTHLY
             </span>
-            <span style={{ fontSize: "36px", fontWeight: 700, color: "#22d3ee" }}>
+            <span style={{ fontSize: "36px", fontWeight: 700, color: "#f2cf7c" }}>
               {optimized}
             </span>
           </div>
           <div
             style={{
               flex: 1,
-              background: "rgba(16, 185, 129, 0.12)",
-              border: "1px solid rgba(16, 185, 129, 0.35)",
+              background: "rgba(214, 168, 75, 0.14)",
+              border: "1px solid rgba(214, 168, 75, 0.45)",
               borderRadius: "16px",
               padding: "22px 28px",
               display: "flex",
@@ -182,10 +182,10 @@ export default async function OpenGraphImage({
               gap: "6px",
             }}
           >
-            <span style={{ fontSize: "16px", color: "#6ee7b7" }}>
+            <span style={{ fontSize: "16px", color: "#f2cf7c" }}>
               MONTHLY SAVINGS
             </span>
-            <span style={{ fontSize: "36px", fontWeight: 800, color: "#34d399" }}>
+            <span style={{ fontSize: "36px", fontWeight: 800, color: "#d6a84b" }}>
               {monthlySavings}
             </span>
           </div>

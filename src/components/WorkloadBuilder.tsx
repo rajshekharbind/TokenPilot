@@ -116,7 +116,7 @@ export function WorkloadBuilder({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-card)] pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#00D4FF]/20 border border-[#00D4FF]/45 text-xs font-bold text-[var(--accent-primary)]">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D6A84B]/20 border border-[#D6A84B]/50 text-xs font-bold text-gold-bright">
               2
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -186,7 +186,7 @@ export function WorkloadBuilder({
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-card)] pb-3">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#00D4FF]/15 text-xs font-bold text-[var(--accent-primary)] tabular-nums">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#D6A84B]/15 text-xs font-bold text-gold-bright tabular-nums">
                     {index + 1}
                   </span>
                   <input
@@ -516,7 +516,7 @@ export function WorkloadBuilder({
                       >
                         Async 24h Batch %
                       </label>
-                      <span className="font-mono font-bold text-[#8B5CF6] tabular-nums">
+                      <span className="font-mono font-bold text-gold-bright tabular-nums">
                         {Math.round(line.batchShare * 100)}%
                       </span>
                     </div>
@@ -555,7 +555,7 @@ export function WorkloadBuilder({
         <button
           type="button"
           onClick={onConfirmAndCalculate}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/25 hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#D6A84B]/25 hover:opacity-90 transition-opacity"
         >
           {needsReviewConfirmation ? (
             <>

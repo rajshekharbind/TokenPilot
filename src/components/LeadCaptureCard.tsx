@@ -169,9 +169,9 @@ export function LeadCaptureCard({
       aria-label="Save and Share Report"
       className={`card-3d rounded-2xl p-5 sm:p-7 ${
         isHighSavings
-          ? "border-[#00D4FF]/45"
+          ? "border-[#D6A84B]/55"
           : isLowSavings
-            ? "border-[#8B5CF6]/40"
+            ? "border-[#D6A84B]/40"
             : ""
       }`}
     >
@@ -179,7 +179,7 @@ export function LeadCaptureCard({
         <div className="lg:col-span-2 space-y-3">
           {isHighSavings ? (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/40 px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6A84B]/15 border border-[#D6A84B]/45 px-3 py-1 text-xs font-semibold text-gold-bright">
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                 High-Savings Workload (&gt;$1,000/mo)
               </span>
@@ -192,7 +192,7 @@ export function LeadCaptureCard({
             </>
           ) : isLowSavings ? (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 px-3 py-1 text-xs font-semibold text-[#8B5CF6]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6A84B]/15 border border-[#D6A84B]/40 px-3 py-1 text-xs font-semibold text-gold-bright">
                 <Bell className="h-3.5 w-3.5" aria-hidden="true" />
                 Already Lean Stack (&lt;$50/mo savings)
               </span>
@@ -205,7 +205,7 @@ export function LeadCaptureCard({
             </>
           ) : (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/35 px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6A84B]/15 border border-[#D6A84B]/40 px-3 py-1 text-xs font-semibold text-gold-bright">
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 Save &amp; Share Results
               </span>
@@ -244,7 +244,7 @@ export function LeadCaptureCard({
             </div>
 
             {shareUrl && (
-              <div className="inset-3d rounded-xl border-[#00D4FF]/35 p-3 space-y-2">
+              <div className="inset-3d rounded-xl border-[#D6A84B]/40 p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate font-mono text-xs text-[var(--accent-primary)]">
                     {shareUrl}
@@ -390,7 +390,7 @@ export function LeadCaptureCard({
               className={`rounded-lg border px-3.5 py-2.5 text-xs ${
                 feedback.type === "error"
                   ? "border-rose-500/35 bg-rose-500/10 text-rose-400"
-                  : "border-[#00D4FF]/35 bg-[#00D4FF]/10 text-[var(--accent-primary)]"
+                  : "border-[#D6A84B]/40 bg-[#D6A84B]/10 text-gold-bright"
               }`}
             >
               {feedback.text}
@@ -400,7 +400,7 @@ export function LeadCaptureCard({
           <button
             type="submit"
             disabled={savingLead}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#00D4FF]/25 hover:opacity-90 disabled:opacity-60 transition-opacity"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#D6A84B]/25 hover:opacity-90 disabled:opacity-60 transition-opacity"
           >
             {savingLead ? (
               <>

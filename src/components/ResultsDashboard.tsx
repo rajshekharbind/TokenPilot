@@ -28,9 +28,9 @@ function formatCompactTokens(tokens: number): string {
 function CapabilityBadge({ cap }: { cap: string }) {
   const styles =
     cap === "frontier"
-      ? "border-[#00D4FF]/35 bg-[#00D4FF]/15 text-[var(--accent-primary)]"
+      ? "border-[#D6A84B]/45 bg-[#D6A84B]/15 text-gold-bright"
       : cap === "good_enough"
-        ? "border-[#8B5CF6]/35 bg-[#8B5CF6]/15 text-[#8B5CF6]"
+        ? "border-white/25 bg-white/10 text-[var(--text-main)]"
         : "border-[var(--border-card)] bg-[var(--bg-inset)] text-[var(--text-muted)]";
 
   const label =
@@ -60,7 +60,7 @@ export function ResultsDashboard({
     <section aria-label="Optimization Results" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-xs font-bold text-emerald-400">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D6A84B]/20 border border-[#D6A84B]/50 text-xs font-bold text-gold-bright">
             3
           </span>
           <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -105,13 +105,13 @@ export function ResultsDashboard({
           </div>
         </div>
 
-        <div className="card-3d rounded-2xl border-[#00D4FF]/35 p-5">
+        <div className="card-3d rounded-2xl border-[#D6A84B]/40 p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-gold-bright">
               Monthly Savings
             </span>
             <TrendingDown
-              className="h-4 w-4 text-[var(--accent-primary)]"
+              className="h-4 w-4 text-gold-bright"
               aria-hidden="true"
             />
           </div>
@@ -123,8 +123,8 @@ export function ResultsDashboard({
           </div>
         </div>
 
-        <div className="card-3d rounded-2xl border-[#8B5CF6]/35 p-5">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#8B5CF6]">
+        <div className="card-3d rounded-2xl border-[#D6A84B]/50 p-5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-gold-bright">
             Projected Annual Savings
           </div>
           <div className="mt-2 font-mono text-3xl font-extrabold text-[var(--text-main)] tabular-nums">
@@ -225,9 +225,9 @@ export function ResultsDashboard({
             </div>
 
             {line.routingSplit && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 p-3.5 text-xs text-[var(--text-main)]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#D6A84B]/35 bg-[#D6A84B]/10 p-3.5 text-xs text-[var(--text-main)]">
                 <Layers
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#8B5CF6]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-bright"
                   aria-hidden="true"
                 />
                 <div>
@@ -271,7 +271,7 @@ export function ResultsDashboard({
                       <tr
                         key={opt.model.id}
                         className={
-                          opt.isRecommended ? "bg-[#00D4FF]/5" : undefined
+                          opt.isRecommended ? "bg-[#D6A84B]/8" : undefined
                         }
                       >
                         <td className="px-3.5 py-3 font-medium text-[var(--text-main)] whitespace-nowrap">

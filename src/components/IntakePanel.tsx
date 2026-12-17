@@ -239,7 +239,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-card)] pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/45 text-xs font-bold text-[#8B5CF6]">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D6A84B]/20 border border-[#D6A84B]/50 text-xs font-bold text-gold-bright">
               1
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-[var(--text-main)]">
@@ -263,7 +263,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             onClick={() => setActiveTab("ai")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "ai"
-                ? "bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)] shadow-md shadow-[#D6A84B]/30"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -277,7 +277,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             onClick={() => setActiveTab("manual")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "manual"
-                ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)] shadow-md shadow-[#00D4FF]/25"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)] shadow-md shadow-[#D6A84B]/25"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -291,7 +291,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             onClick={() => setActiveTab("csv")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeTab === "csv"
-                ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)] shadow-md shadow-[#00D4FF]/25"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-primary-ink)] shadow-md shadow-[#D6A84B]/25"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
@@ -309,7 +309,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
               ? "border-rose-500/40 bg-rose-500/10 text-rose-500"
               : statusMessage.type === "warning"
                 ? "border-amber-500/40 bg-amber-500/10 text-amber-500"
-                : "border-[#00D4FF]/40 bg-[#00D4FF]/10 text-[var(--accent-primary)]"
+                : "border-[#D6A84B]/45 bg-[#D6A84B]/10 text-gold-bright"
           }`}
         >
           <AlertTriangle
@@ -325,7 +325,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
           <div className="flex items-center justify-between">
             <label
               htmlFor="plain-english-intake"
-              className="text-xs font-semibold uppercase tracking-wider text-[#8B5CF6]"
+              className="text-xs font-semibold uppercase tracking-wider text-gold-bright"
             >
               Describe your models, monthly requests, and prompt style
             </label>
@@ -340,7 +340,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder='Example: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'
-            className="inset-3d w-full rounded-xl px-4 py-3 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/25"
+            className="inset-3d w-full rounded-xl px-4 py-3 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none focus:ring-2 focus:ring-[#D6A84B]/25"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -351,7 +351,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
                   key={idx}
                   type="button"
                   onClick={() => setDescription(sample)}
-                  className="rounded-lg border border-[var(--border-card)] bg-[var(--bg-inset)] px-2.5 py-1 text-xs font-medium text-[var(--text-main)] hover:border-[#8B5CF6]/60 transition-colors"
+                  className="rounded-lg border border-[var(--border-card)] bg-[var(--bg-inset)] px-2.5 py-1 text-xs font-medium text-[var(--text-main)] hover:border-[var(--accent-primary)] transition-colors"
                 >
                   Example #{idx + 1}
                 </button>
@@ -361,7 +361,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#8B5CF6]/30 hover:opacity-90 disabled:opacity-60 transition-opacity"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-bold text-[var(--accent-primary-ink)] shadow-lg shadow-[#D6A84B]/30 hover:opacity-90 disabled:opacity-60 transition-opacity"
             >
               {loading ? (
                 <>
@@ -401,7 +401,7 @@ export function IntakePanel({ onApplyExtractedLines }: IntakePanelProps) {
                   <span className="text-sm font-bold text-[var(--text-main)]">
                     {preset.label}
                   </span>
-                  <span className="rounded-full border border-[#00D4FF]/35 bg-[#00D4FF]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-primary)]">
+                  <span className="rounded-full border border-[#D6A84B]/40 bg-[#D6A84B]/10 px-2 py-0.5 text-[10px] font-semibold text-gold-bright">
                     {preset.tag}
                   </span>
                 </div>
