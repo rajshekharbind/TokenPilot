@@ -37,6 +37,20 @@ yarn-error.log*
 # local fallback database
 /.data/
 
+# local-only planning and assignment markdown docs (excluded from repo push)
+/ARCHITECTURE.md
+/BUILD_LOG.md
+/RETRO.md
+/TESTS.md
+/PRICING_SOURCES.md
+/MODEL_TIERS.md
+/PROMPTS.md
+/GTM.md
+/UNIT_ECONOMICS.md
+/CUSTOMER_CONVERSATIONS.md
+/LANDING_COPY.md
+/METRICS.md
+
 # vercel
 .vercel
 
