@@ -101,7 +101,9 @@ async function supabaseRest<T>(
     throw new Error(`Supabase REST error (${res.status}): ${text.slice(0, 200)}`);
   }
   if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  const raw = await res.text();
+  if (!raw.trim()) return undefined as T;
+  return JSON.parse(raw) as T;
 }
 
 export async function createOrReusePublicReport(
