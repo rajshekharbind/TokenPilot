@@ -46,11 +46,43 @@ npm run typecheck
 npm run lint
 npm test
 ```
+<img width="957" height="456" alt="image" src="https://github.com/user-attachments/assets/38b6e766-7dd7-4666-96c6-90c216b3e841" />
 
 ### 5. Deploy to Vercel
 1. Run `supabase/schema.sql` in your Supabase SQL Editor.
 2. Push this repository to GitHub (`main` branch).
 3. Import the repo in Vercel, add the environment variables above, and deploy.
+
+
+Architecture and Engineering Decisions
+
+1.Deterministic cost calculations: AI is used for workload intake, while cost calculations and optimization recommendations are handled through application logic.
+2.Schema validation: AI-generated workload data is validated before it can be used for calculations.
+3.Multi-provider support: The application models pricing and workload requirements across multiple LLM providers.
+4.Privacy-conscious reports: Public reports should contain optimization information without exposing private lead details.
+5.Modular architecture: Workload intake, pricing, optimization, reporting, and integrations are separated to support maintainability.
+6.For detailed architecture, data flow, pricing assumptions, model quality tiers, and design trade-offs, see ARCHITECTURE.md, PRICING_SOURCES.md, and MODEL_TIERS.md.
+
+
+
+Security
+1.Keep API keys on the server.
+2.Validate and limit user input.
+3.Apply rate limiting to public endpoints.
+4.Set a daily AI API spending limit.
+5.Avoid exposing personal information in public reports.
+6.Never commit secrets or production credentials.
+
+
+Future Improvements
+1.More LLM provider integrations.
+2.Automated price-change alerts.
+3.Advanced routing strategies.
+4.More usage import formats.
+5.Historical cost analytics.
+6.Team-level usage and budget management.
+
+
 
 ## Decisions (5 Key Trade-offs)
 
