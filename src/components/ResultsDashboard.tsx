@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { TASK_TYPE_LABELS } from "@/lib/pricing/catalog";
 import { AggregateOptimizationReport } from "@/lib/pricing/types";
+import { DownloadPdfButton } from "./DownloadPdfButton";
 import { SavingsChart } from "./SavingsChart";
 
 function formatUsd(val: number): string {
@@ -50,12 +51,14 @@ function CapabilityBadge({ cap }: { cap: string }) {
 
 export function ResultsDashboard({
   report,
+  publicId,
 }: {
   report: AggregateOptimizationReport;
+  publicId?: string | null;
 }) {
   return (
     <section aria-label="Optimization Results" className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-xs font-bold text-emerald-300">
             3
@@ -64,9 +67,12 @@ export function ResultsDashboard({
             Your Optimization Report &amp; Recommended Changes
           </h2>
         </div>
-        <span className="text-xs text-slate-400">
-          Verified list pricing · Updated Dec 17, 2026
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-xs text-slate-400">
+            Verified list pricing · Updated Dec 17, 2026
+          </span>
+          <DownloadPdfButton report={report} publicId={publicId} />
+        </div>
       </div>
 
       {/* Headline Metric Cards */}

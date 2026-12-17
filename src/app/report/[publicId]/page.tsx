@@ -99,7 +99,7 @@ async function PublicReportContent({
         </Link>
       </div>
 
-      <ResultsDashboard report={record.report} />
+      <ResultsDashboard report={record.report} publicId={record.publicId} />
     </main>
   );
 }

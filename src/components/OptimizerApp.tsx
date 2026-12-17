@@ -109,7 +109,7 @@ export function OptimizerApp() {
 
       {report && (
         <>
-          <ResultsDashboard report={report} />
+          <ResultsDashboard report={report} publicId={publicId} />
           <LeadCaptureCard
             workloadLines={lines}
             report={report}

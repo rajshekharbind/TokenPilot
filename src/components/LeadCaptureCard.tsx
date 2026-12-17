@@ -15,6 +15,7 @@ import {
   AggregateOptimizationReport,
   WorkloadLineInput,
 } from "@/lib/pricing/types";
+import { DownloadPdfButton } from "./DownloadPdfButton";
 
 interface LeadCaptureCardProps {
   workloadLines: WorkloadLineInput[];
@@ -218,27 +219,31 @@ export function LeadCaptureCard({
             </>
           )}
 
-          {/* Quick public share button */}
+          {/* Quick public share & PDF download buttons */}
           <div className="pt-2 space-y-2.5">
-            <button
-              type="button"
-              onClick={handleQuickShare}
-              disabled={sharingQuick}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#090b0f] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors"
-            >
-              {sharingQuick ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-              ) : copied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              ) : (
-                <Share2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              )}
-              {copied
-                ? "Public link copied!"
-                : shareUrl
-                  ? "Copy Public Share Link"
-                  : "Generate Public Share Link (No Email Required)"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleQuickShare}
+                disabled={sharingQuick}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#090b0f] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition-colors"
+              >
+                {sharingQuick ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                ) : copied ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                ) : (
+                  <Share2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                )}
+                {copied
+                  ? "Public link copied!"
+                  : shareUrl
+                    ? "Copy Public Share Link"
+                    : "Generate Public Share Link"}
+              </button>
+
+              <DownloadPdfButton report={report} publicId={publicId} />
+            </div>
 
             {shareUrl && (
               <div className="rounded-xl border border-emerald-500/30 bg-[#090b0f] p-3 space-y-2">

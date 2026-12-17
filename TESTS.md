@@ -14,9 +14,9 @@ npm run lint
 npm test
 ```
 
-## Test Inventory (12 Automated Tests)
+## Test Inventory (13 Automated Tests)
 
-### 1. Cost Engine Suite — `src/lib/__tests__/engine.test.ts` (7 tests)
+### 1. Cost Engine & PDF Suite — `src/lib/__tests__/engine.test.ts` (8 tests)
 1. **Baseline Spend Formula**: Verifies exact `Current Cost = (R * I * Pi + R * O * Po) / 10^6` math against `gpt-6-3-astra`.
 2. **Quality Tier Gating**: Confirms `code_generation` with `must_stay_frontier` only recommends a `frontier`-rated model and never recommends ultra-small models (`llama-3-1-8b-instant`, `ministral-3-3b`).
 3. **Zero Double-Counting Waterfall Proof**: Verifies across a multi-lever workload (downgrade + 70% cache share + 40% batch share + routing + Meterline 20%) that `Current Spend - Sum(5 Levers) == Optimized Spend` and that prompt caching savings never exceed the recommended model's post-downgrade input cost.
@@ -24,6 +24,7 @@ npm test
 5. **Provider-Accurate Caching Support**: Verifies that models without universal prompt caching (`Groq`) never receive phantom caching savings.
 6. **High-Savings Meterline CTA Threshold**: Verifies `ctaMode === "high_savings_meterline"` when monthly savings exceed `$1,000/mo`.
 7. **Low-Savings Honest Messaging Threshold**: Verifies `ctaMode === "low_savings_price_alerts"` when monthly savings are under `$50/mo`.
+8. **Downloadable PDF Report Generation**: Verifies `generateReportPdfBytes()` produces a valid `%PDF-` binary document from an optimization report.
 
 ### 2. AI Intake, CSV Import & Security Suite — `src/lib/__tests__/intake-and-security.test.ts` (5 tests)
 8. **Valid Structured AI Intake & Alias Mapping**: Verifies valid JSON from the intake prompt passes Zod, resolves `"GPT-4o"` to `gpt-6-3-astra`, and marks `avgOutputTokens` and `modelId` as inferred.

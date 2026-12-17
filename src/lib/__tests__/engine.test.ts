@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { generateReportPdfBytes } from "@/lib/pdf/generateReportPdf";
 import { getModelById } from "@/lib/pricing/catalog";
 import {
   analyzeWorkload,
@@ -158,5 +159,28 @@ describe("Cost Optimization Engine", () => {
 
     expect(report.monthlySavings).toBeLessThan(50);
     expect(report.ctaMode).toBe("low_savings_price_alerts");
+  });
+
+  it("8b. generates a valid downloadable PDF binary from an optimization report", async () => {
+    const report = analyzeWorkload([
+      {
+        id: "pdf-line",
+        name: "Support Bot",
+        provider: "openai",
+        modelId: "gpt-6-3-astra",
+        monthlyRequests: 40_000,
+        avgInputTokens: 2_400,
+        avgOutputTokens: 350,
+        taskType: "chat",
+        qualityRequirement: "good_enough",
+        cacheShare: 0.65,
+        batchShare: 0,
+      },
+    ]);
+
+    const bytes = await generateReportPdfBytes(report, "abc123xy");
+    const header = Buffer.from(bytes.slice(0, 5)).toString("ascii");
+    expect(header).toBe("%PDF-");
+    expect(bytes.byteLength).toBeGreaterThan(1500);
   });
 });
