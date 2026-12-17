@@ -30,13 +30,11 @@ TokenPilot helps engineering leads and founders analyze their LLM API spend acro
 ```bash
 npm install --legacy-peer-deps
 ```
-
 ### 2. Configure environment variables
 Copy `.env.example` to `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
-
 | Variable | Required? | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | Optional | Enables `/api/intake` plain-English parsing via Google Gemini. Manual form & CSV import work 100% without it. |
@@ -61,22 +59,13 @@ npm test
 ```
 <img width="957" height="456" alt="image" src="https://github.com/user-attachments/assets/38b6e766-7dd7-4666-96c6-90c216b3e841" />
 
-### 5. Deploy to Vercel
-1. Run `supabase/schema.sql` in your Supabase SQL Editor.
-2. Push this repository to GitHub (`main` branch).
-3. Import the repo in Vercel, add the environment variables above, and deploy.
-
-
 Architecture and Engineering Decisions
-
 1.Deterministic cost calculations: AI is used for workload intake, while cost calculations and optimization recommendations are handled through application logic.
 2.Schema validation: AI-generated workload data is validated before it can be used for calculations.
 3.Multi-provider support: The application models pricing and workload requirements across multiple LLM providers.
 4.Privacy-conscious reports: Public reports should contain optimization information without exposing private lead details.
 5.Modular architecture: Workload intake, pricing, optimization, reporting, and integrations are separated to support maintainability.
 6.For detailed architecture, data flow, pricing assumptions, model quality tiers, and design trade-offs, see ARCHITECTURE.md, PRICING_SOURCES.md, and MODEL_TIERS.md.
-
-
 
 Security
 1.Keep API keys on the server.
@@ -86,7 +75,6 @@ Security
 5.Avoid exposing personal information in public reports.
 6.Never commit secrets or production credentials.
 
-
 Future Improvements
 1.More LLM provider integrations.
 2.Automated price-change alerts.
@@ -95,10 +83,7 @@ Future Improvements
 5.Historical cost analytics.
 6.Team-level usage and budget management.
 
-
-
 ## Decisions (5 Key Trade-offs)
-
 1. **Deterministic TypeScript Cost Engine vs. LLM Recommendations**: Using an LLM to recommend models or calculate token math introduces hallucinations and non-reproducible numbers. We restricted Gemini strictly to `/api/intake` structured extraction and forced a user review gate before our deterministic engine runs. Trade-off: adding new pricing levers requires code changes and tests, which is exactly what makes financial outputs auditable.
 2. **Sequential Non-Overlapping Lever Order**: Applying caching, batch, and routing independently on the baseline model inflates savings past 100%. We locked a strict order—Downgrade -> Cache on selected model -> Batch on `batchShare` -> Routing strictly on `(1 - batchShare)` real-time traffic -> Meterline 20%—sacrificing flashier headline numbers in favor of math a VP of Engineering trusts.
 3. **Custom SVG/CSS Charts vs. Heavy Chart Libraries**: Libraries like Recharts or Chart.js add significant client JavaScript and hydration weight, hurting mobile Lighthouse Performance. Building lightweight CSS/SVG waterfall and lever-contribution bars keeps the bundle small and scores cleanly on mobile while preserving tabular-nums readability.
