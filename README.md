@@ -24,6 +24,104 @@ TokenPilot helps engineering leads and founders analyze their LLM API spend acro
 <img width="1882" height="555" alt="image" src="https://github.com/user-attachments/assets/7df41e75-1d82-4fef-ae68-ec3f100e7cb8" />
 <img width="1888" height="745" alt="image" src="https://github.com/user-attachments/assets/9243ab37-c3ae-46a1-acae-63784a64a186" />
 
+## Deterministic Cost Engine & Mathematical Model
+
+TokenPilot separates **unstructured language parsing** from **financial computation**. An LLM (Gemini) is used **only** as an optional intake parser (`POST /api/intake`) with strict Zod validation and a user review gate—it never decides prices, recommends models, or computes savings. Every dollar figure is produced deterministically in TypeScript (`src/lib/pricing/engine.ts`) using verified December 2026 provider rate cards.
+
+### Why Sequential, Non-Overlapping Math Matters
+Naive LLM calculators compute model downgrade, prompt caching, batch API, and routing percentages independently against the original baseline bill and add them together—which frequently inflates estimated savings past **100%** and destroys credibility with engineering leaders.
+
+TokenPilot enforces a **strict sequential waterfall** over mutually exclusive traffic allocations so that the **conservation identity** holds to the cent:
+
+$$\text{Current Spend} - \left(S_{\text{downgrade}} + S_{\text{cache}} + S_{\text{batch}} + S_{\text{routing}} + S_{\text{meterline}}\right) = \text{Optimized Spend}$$
+
+---
+
+### Mathematical Equations
+
+Let a workload line have monthly requests $R$, average input tokens $I$, average output tokens $O$, repeated prefix share $c \in [0, 0.95]$, and 24h async batch-eligible share $b \in [0, 1]$.
+
+#### 0. Baseline Monthly Cost ($C_0$)
+For the current model with input price $P_i$ and output price $P_o$ (USD per 1M tokens):
+
+$$M_{\text{in}} = R \times I, \qquad M_{\text{out}} = R \times O$$
+
+$$C_0 = \frac{M_{\text{in}} \cdot P_i + M_{\text{out}} \cdot P_o}{10^6}$$
+
+#### 1. Quality-Matched Model Downgrade ($S_{\text{downgrade}}$)
+Let $\mathcal{M}_{\text{eligible}}(t, q)$ be the subset of catalog models whose task capability on task $t$ satisfies the user's quality requirement $q \in \{\text{must\_stay\_frontier}, \text{good\_enough}, \text{cheapest\_that\_works}\}$ (never selecting `not_recommended` models). Selecting the lowest-cost eligible model $m^*$:
+
+$$C_1 = \min_{m \in \mathcal{M}_{\text{eligible}}(t, q)} \left(\frac{M_{\text{in}} \cdot P_{i,m} + M_{\text{out}} \cdot P_{o,m}}{10^6}\right), \qquad S_{\text{downgrade}} = \max(0, C_0 - C_1)$$
+
+#### 2. Prompt Caching on Selected Model $m^*$ ($S_{\text{cache}}$)
+Caching is evaluated strictly on the **recommended model** $m^*$ (never on the replaced model), assuming steady-state cache hit rate $h = 0.92$ and write/refresh rate $1 - h = 0.08$ over the repeated prefix share $c$:
+
+$$C_{\text{in,cached}}(m^*) = \frac{M_{\text{in}} \cdot \Big[(1 - c) P_{i,m^*} + c \big(h \cdot P_{\text{read},m^*} + (1 - h) P_{\text{write},m^*}\big)\Big]}{10^6}$$
+
+$$C_2 = \min\Big(C_1,\; C_{\text{in,cached}}(m^*) + \frac{M_{\text{out}} \cdot P_{o,m^*}}{10^6}\Big), \qquad S_{\text{cache}} = \max(0, C_1 - C_2)$$
+
+*(If $m^*$ does not support prompt caching, such as Groq Llama endpoints, $S_{\text{cache}} = 0$.)*
+
+#### 3. 24-Hour Async Batch Processing ($S_{\text{batch}}$)
+Applied only to the async-eligible traffic fraction $b$ using $m^*$'s published batch discount $d_b \in [0, 0.5]$:
+
+$$S_{\text{batch}} = C_2 \cdot b \cdot d_b, \qquad C_3 = C_2 - S_{\text{batch}}$$
+
+#### 4. Intelligent Real-Time Routing ($S_{\text{routing}}$)
+Routing applies **strictly to the remaining real-time traffic** $(1 - b)$ so batch traffic is never discounted twice, and is skipped if $m^*$ is already in the `small` tier. Using task-specific complexity splits $(\alpha_{\text{easy}}, \alpha_{\text{med}}, \alpha_{\text{hard}})$ with $\alpha_{\text{easy}} + \alpha_{\text{med}} + \alpha_{\text{hard}} = 1$:
+
+$$C_{\text{rt,routed}} = (1 - b)\Big(\alpha_{\text{easy}} C(m_{\text{small}}) + \alpha_{\text{med}} C(m_{\text{mid}}) + \alpha_{\text{hard}} C_2\Big)$$
+
+$$S_{\text{routing}} = \max\Big(0,\; (1 - b) C_2 - C_{\text{rt,routed}}\Big), \qquad C_4 = C_3 - S_{\text{routing}}$$
+
+#### 5. Meterline Committed Capacity ($S_{\text{meterline}}$)
+Applied last as a flat $\delta = 20\%$ committed-capacity discount on the remaining post-routing spend $C_4$:
+
+$$S_{\text{meterline}} = 0.20 \cdot C_4, \qquad C_{\text{final}} = 0.80 \cdot C_4$$
+
+$$\text{Monthly Savings} = C_0 - C_{\text{final}}, \qquad \text{Annual Savings} = 12 \times (C_0 - C_{\text{final}})$$
+
+---
+
+### Verified Mathematical Testing Data
+
+All values below are direct deterministic outputs verified against `src/lib/pricing/engine.ts` and covered by automated Vitest assertions in `src/lib/__tests__/engine.test.ts` (**13/13 tests passing**).
+
+#### Case A — Full 5-Lever Waterfall Verification (`Frontier Support Assistant`)
+**Inputs:** `GPT-6.3 Astra` ($8.00/M in, $40.00/M out) · $R = 100{,}000$ req/mo · $I = 2{,}500$ · $O = 350$ · `chat` · `must_stay_frontier` · $c = 0.60$ · $b = 0.30$
+
+| Optimization Stage | Target / Rule Applied | Remaining Spend / mo | Lever Savings / mo |
+|---|---|---|---|
+| **0. Baseline Spend ($C_0$)** | `GPT-6.3 Astra` ($250\text{M in} + 35\text{M out}$) | **$3,400.00** | — |
+| **1. Model Downgrade** | Switch to `Gemini 3.8 Flash` ($0.75/M in, $3.75/M out, `frontier` chat) | **$318.75** | **$3,081.25** |
+| **2. Prompt Caching** | $60\%$ repeated prefix on `Gemini 3.8 Flash` ($0.075/M read, $0.9375/M write) | **$227.85** | **$90.90** |
+| **3. 24h Batch API** | $30\%$ async share × $50\%$ batch discount on `$227.85` | **$193.67** | **$34.18** |
+| **4. Intelligent Routing** | $70\%$ live share routed ($35\%$ easy → `Llama 3.1 8B Instant`) | **$141.60** *(Self-Serve)* | **$52.07** |
+| **5. Meterline Capacity** | Flat $20\%$ committed discount on remaining `$141.60` | **$113.28** *(Final)* | **$28.32** |
+| **Total / Waterfall Check** | `$3,400.00 - ($3,081.25 + $90.90 + $34.18 + $52.07 + $28.32)` | **$113.28** | **$3,286.72 / mo ($39,440.64 / yr · 96.7%)** |
+
+#### Case B — Multi-Workload Default Preset (`Support Bot + Nightly Tagger`)
+
+| Workload Line | Config ($R, I, O, c, b$) | Current → Recommended | Baseline | Downgrade | Caching | Batch | Routing | Meterline | Final Spend |
+|---|---|---|---|---|---|---|---|---|---|
+| **Customer Support Chatbot** | `40k, 2.4k, 350`, `c=65%`, `b=0%` | `GPT-6.3 Astra` → `GPT-6 Luna` | $1,328.00 | -$1,311.40 | -$5.04 | $0.00 | $0.00 | -$2.31 | **$9.25** |
+| **Nightly Ticket Classification** | `200k, 600, 45`, `c=25%`, `b=100%` | `GPT-6.3 Astra` → `Llama 3.1 8B Instant` | $1,320.00 | -$1,313.28 | $0.00 | -$3.36 | $0.00 | -$0.67 | **$2.69** |
+| **Combined Total** | 2 workload lines | — | **$2,648.00** | **-$2,624.68** | **-$5.04** | **-$3.36** | **$0.00** | **-$2.98** | **$11.94** *(99.5% saved · $31,632.72/yr)* |
+
+*(Note how the engine refuses to invent phantom savings: Groq `Llama 3.1 8B Instant` receives `$0.00` caching because Groq does not offer universal prompt caching on Llama endpoints, and `100%` batch traffic receives `$0.00` real-time routing.)*
+
+#### Case C — Automated Engine & Guardrail Test Scenarios (`npm test` — 13 Passing)
+
+| Test Scenario | Input Condition | Verified Mathematical / Security Output |
+|---|---|---|
+| **Baseline Identity** | `GPT-6.3 Astra`, `40k` req, `2,000` in, `500` out | Exact `$1,440.00/mo` (`$640` input + `$800` output) |
+| **Quality Gating (`code_generation`)** | `must_stay_frontier`, `50k` req, `3,000` in, `600` out | Recommends `DeepSeek-V4-Pro (Off-Peak)` (`$106.18/mo`); blocks `8B`/`3B` models |
+| **Zero Double-Counting Invariant** | `100k` chat, `c=70%`, `b=40%` | `\|Sum(5 Levers) - TotalSavings\| <= $0.05` & caching bounded by post-downgrade input |
+| **Mutually Exclusive Batch & Routing** | `Claude Opus 5.5` summarization, `b=100%` | Switches to `Llama 3.3 70B`, applies `$89.76` batch, enforces **`routingSavings = $0.00`** |
+| **High-Savings Meterline CTA** | `150k` frontier chat requests | `monthlySavings > $1,000` → triggers `high_savings_meterline` |
+| **Honest Low-Savings Threshold** | `50k` `classification` already on `Llama 3.1 8B` | `monthlySavings < $50` → triggers `low_savings_price_alerts` |
+| **AI Intake & Spend Guards** | Malformed JSON, CSV import, per-IP limits, `$5/day` cap | Rejects invalid schemas (`fallbackToManual: true`) & blocks calls past `$5.00/day` |
+
 ## Quick Start
 
 ### 1. Install dependencies
